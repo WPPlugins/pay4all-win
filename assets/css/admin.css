@@ -243,6 +243,20 @@
 
 .p4all-win-fields__delete:hover { background: #fbeaea !important; }
 
+/* Locked core fields (firstname / lastname / email / terms) still show
+   the × so the merchant sees why they can't touch it, but greyed out
+   and non-interactive. */
+.p4all-win-fields__delete.is-disabled,
+.p4all-win-fields__delete[disabled] {
+    color: #a7aaad !important;
+    border-color: #dcdcde !important;
+    background: transparent !important;
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+.p4all-win-fields__delete.is-disabled:hover,
+.p4all-win-fields__delete[disabled]:hover { background: transparent !important; }
+
 .p4all-win-fields__panel {
     grid-column: 2 / -1;
     grid-row: 2;

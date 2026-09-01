@@ -78,10 +78,14 @@ final class Submission {
 		}
 		set_transient( $bucket, $hits + 1, self::RATE_LIMIT_WINDOW );
 
-		// Core-field validation.
+		// Core-field validation. firstname / lastname / email / terms are
+		// strictly locked and always present. The optional-default fields
+		// (address, pay4allshop_npa, city, country, question) are only
+		// validated when the merchant kept them in the contest config.
 		$firstname = self::string_input( 'firstname' );
 		$lastname  = self::string_input( 'lastname' );
 		$email     = self::email_input( 'email' );
+		$phone     = self::string_input( 'phone' );
 		$address   = self::string_input( 'address' );
 		$npa       = self::npa_input( 'pay4allshop_npa' );
 		$city      = self::string_input( 'city' );
@@ -93,16 +97,34 @@ final class Submission {
 			isset( $_POST['lang'] ) ? sanitize_key( wp_unslash( (string) $_POST['lang'] ) ) : ''
 		);
 
+		$fields_map = Contest::fields_by_key( $contest_id );
+		$is_present = static function ( string $key ) use ( $fields_map ) : bool {
+			return isset( $fields_map[ $key ] );
+		};
+		$is_required = static function ( string $key ) use ( $fields_map ) : bool {
+			return isset( $fields_map[ $key ] ) && ! empty( $fields_map[ $key ]['required'] );
+		};
+
 		$errors = [];
 		if ( $firstname === '' ) { $errors['firstname'] = self::required_msg(); }
 		if ( $lastname  === '' ) { $errors['lastname']  = self::required_msg(); }
 		if ( $email === '' || ! is_email( $email ) ) { $errors['email'] = __( 'A valid e-mail address is required.', 'pay4all-win' ); }
-		if ( $address === '' ) { $errors['address'] = self::required_msg(); }
-		if ( $npa === '' )     { $errors['pay4allshop_npa'] = __( 'A valid ZIP code is required.', 'pay4all-win' ); }
-		if ( $city === '' )    { $errors['city']    = self::required_msg(); }
-		if ( $country === '' ) { $errors['country'] = self::required_msg(); }
-		if ( $question === '' ){ $errors['question']= self::required_msg(); }
+		if ( $is_required( 'phone' )           && $phone    === '' ) { $errors['phone']           = self::required_msg(); }
+		if ( $is_required( 'address' )         && $address  === '' ) { $errors['address']         = self::required_msg(); }
+		if ( $is_required( 'pay4allshop_npa' ) && $npa      === '' ) { $errors['pay4allshop_npa'] = __( 'A valid ZIP code is required.', 'pay4all-win' ); }
+		if ( $is_required( 'city' )            && $city     === '' ) { $errors['city']            = self::required_msg(); }
+		if ( $is_required( 'country' )         && $country  === '' ) { $errors['country']         = self::required_msg(); }
+		if ( $is_required( 'question' )        && $question === '' ) { $errors['question']        = self::required_msg(); }
 		if ( ! $terms )        { $errors['terms']   = __( 'You must accept the terms.', 'pay4all-win' ); }
+
+		// Fields the merchant deleted must NOT be persisted as ghosts in
+		// the DB (they'd look required to a future admin viewing the entry).
+		if ( ! $is_present( 'phone' ) )           { $phone    = ''; }
+		if ( ! $is_present( 'address' ) )         { $address  = ''; }
+		if ( ! $is_present( 'pay4allshop_npa' ) ) { $npa      = ''; }
+		if ( ! $is_present( 'city' ) )            { $city     = ''; }
+		if ( ! $is_present( 'country' ) )         { $country  = ''; }
+		if ( ! $is_present( 'question' ) )        { $question = ''; }
 
 		// Custom fields validation + collection. Contest::custom_fields()
 		// now returns only the merchant-added rows (locked = false), since
@@ -150,6 +172,7 @@ final class Submission {
 			'firstname'          => $firstname,
 			'lastname'           => $lastname,
 			'email'              => $email,
+			'phone'              => $phone,
 			'address'            => $address,
 			'npa'                => $npa,
 			'city'               => $city,
@@ -171,13 +194,21 @@ final class Submission {
 			], 500 );
 		}
 
-		// Optional bridge to the Pay4All Shop customer directory.
+		// Optional bridge to the Pay4All Shop customer directory. `phone`
+		// is on the Shop's Customer::upsert payload directly ; address /
+		// npa / city / country are persisted via a second-pass update
+		// inside Pay4AllShop::upsert_customer() because Customer::upsert()
+		// doesn't accept them at insert time.
 		Pay4AllShop::upsert_customer( [
-			'email'             => $email,
-			'firstname'         => $firstname,
-			'lastname'          => $lastname,
-			'lang'              => $lang,
-			'marketing_consent' => $marketing,
+			'email'     => $email,
+			'firstname' => $firstname,
+			'lastname'  => $lastname,
+			'phone'     => $phone,
+			'lang'      => $lang,
+			'address'   => $address,
+			'npa'       => $npa,
+			'city'      => $city,
+			'country'   => $country,
 		] );
 
 		// Notifications - never fail the response if a mail can't go out.

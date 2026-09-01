@@ -14,23 +14,48 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 use Pay4All\Win\Admin\Contests\FieldBuilder;
 
-// Countries dropdown : merchants can filter `pay4all_win_countries` to
-// restrict or extend the list without touching the plugin.
-$p4all_win_countries = apply_filters( 'pay4all_win_countries', [
-	'CH' => 'Suisse / Schweiz / Svizzera',
-	'FR' => 'France',
-	'DE' => 'Deutschland',
-	'IT' => 'Italia',
-	'AT' => 'Österreich',
-	'BE' => 'België / Belgique',
-	'LI' => 'Liechtenstein',
-	'LU' => 'Luxembourg',
-	'ES' => 'España',
-	'PT' => 'Portugal',
-	'NL' => 'Nederland',
-	'GB' => 'United Kingdom',
-	'US' => 'United States',
-] );
+// Countries dropdown : per-language names so the visitor sees only the
+// label matching their contest lang (no more « Suisse / Schweiz / Svizzera »
+// concatenation). Merchants can still filter `pay4all_win_countries` to
+// restrict or extend the list ; if the filter returns a flat [ISO => name]
+// map (legacy shape), we honour it verbatim. If it returns a nested
+// [ISO => [lang => name]] map, we pick the entry matching the visitor's
+// language with the primary language as fallback and English as last resort.
+$p4all_win_countries_i18n = [
+	'CH' => [ 'fr' => 'Suisse',        'de' => 'Schweiz',      'it' => 'Svizzera',       'en' => 'Switzerland' ],
+	'FR' => [ 'fr' => 'France',        'de' => 'Frankreich',   'it' => 'Francia',        'en' => 'France' ],
+	'DE' => [ 'fr' => 'Allemagne',     'de' => 'Deutschland',  'it' => 'Germania',       'en' => 'Germany' ],
+	'IT' => [ 'fr' => 'Italie',        'de' => 'Italien',      'it' => 'Italia',         'en' => 'Italy' ],
+	'AT' => [ 'fr' => 'Autriche',      'de' => 'Österreich',   'it' => 'Austria',        'en' => 'Austria' ],
+	'BE' => [ 'fr' => 'Belgique',      'de' => 'Belgien',      'it' => 'Belgio',         'en' => 'Belgium' ],
+	'LI' => [ 'fr' => 'Liechtenstein', 'de' => 'Liechtenstein','it' => 'Liechtenstein',  'en' => 'Liechtenstein' ],
+	'LU' => [ 'fr' => 'Luxembourg',    'de' => 'Luxemburg',    'it' => 'Lussemburgo',    'en' => 'Luxembourg' ],
+	'ES' => [ 'fr' => 'Espagne',       'de' => 'Spanien',      'it' => 'Spagna',         'en' => 'Spain' ],
+	'PT' => [ 'fr' => 'Portugal',      'de' => 'Portugal',     'it' => 'Portogallo',     'en' => 'Portugal' ],
+	'NL' => [ 'fr' => 'Pays-Bas',      'de' => 'Niederlande',  'it' => 'Paesi Bassi',    'en' => 'Netherlands' ],
+	'GB' => [ 'fr' => 'Royaume-Uni',   'de' => 'Vereinigtes Königreich', 'it' => 'Regno Unito', 'en' => 'United Kingdom' ],
+	'US' => [ 'fr' => 'États-Unis',    'de' => 'Vereinigte Staaten',     'it' => 'Stati Uniti', 'en' => 'United States' ],
+];
+
+// Legacy filter contract : merchants that hook `pay4all_win_countries`
+// with a flat [ISO => name] map still work. Nested per-language maps are
+// honoured too so third-party integrations can localise their custom
+// country entries.
+$p4all_win_countries_filtered = apply_filters( 'pay4all_win_countries', $p4all_win_countries_i18n );
+
+$p4all_win_countries = [];
+foreach ( $p4all_win_countries_filtered as $p4all_win_iso => $p4all_win_val ) {
+	if ( is_array( $p4all_win_val ) ) {
+		$p4all_win_countries[ $p4all_win_iso ] = (string) (
+			$p4all_win_val[ $lang ]
+			?? $p4all_win_val[ $primary_language ]
+			?? $p4all_win_val['en']
+			?? reset( $p4all_win_val )
+		);
+	} else {
+		$p4all_win_countries[ $p4all_win_iso ] = (string) $p4all_win_val;
+	}
+}
 
 /** Resolve the label for a field in the current language, with fallbacks. */
 $p4all_win_label = static function ( array $field, string $current_lang, string $fallback_lang ) : string {
@@ -90,6 +115,12 @@ $p4all_win_label = static function ( array $field, string $current_lang, string 
 				<label class="pay4all-win-field <?php echo esc_attr( $p4all_win_wcls ); ?>">
 					<span class="pay4all-win-label"><?php echo esc_html( $p4all_win_lbl ); ?><?php echo esc_html( $p4all_win_star ); ?></span>
 					<input type="email" name="email" autocomplete="email" <?php echo $p4all_win_req ? 'required' : ''; ?>>
+				</label>
+
+			<?php elseif ( $p4all_win_key === 'phone' ) : ?>
+				<label class="pay4all-win-field <?php echo esc_attr( $p4all_win_wcls ); ?>">
+					<span class="pay4all-win-label"><?php echo esc_html( $p4all_win_lbl ); ?><?php echo esc_html( $p4all_win_star ); ?></span>
+					<input type="tel" name="phone" autocomplete="tel" <?php echo $p4all_win_req ? 'required' : ''; ?>>
 				</label>
 
 			<?php elseif ( $p4all_win_key === 'address' ) : ?>

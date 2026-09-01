@@ -13,7 +13,7 @@ $p4all_win_drafts    = DashPage::count_contests( 'draft' );
 	<h1><?php esc_html_e( 'Pay4All WIN - Dashboard', 'pay4all-win' ); ?></h1>
 
 	<p style="max-width:780px;color:#555;">
-		<?php esc_html_e( 'Create multilingual online contests, share them by shortcode or QR code, and draw random winners in one click. Standalone: no WooCommerce required.', 'pay4all-win' ); ?>
+		<?php esc_html_e( 'Create multilingual online contests, share them by shortcode or QR code, and draw random winners in one click.', 'pay4all-win' ); ?>
 	</p>
 
 	<div class="p4all-win-metrics" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:900px;margin-top:14px;">

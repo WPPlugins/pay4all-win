@@ -21,6 +21,119 @@ final class Mailer {
 	public const KIND_RESULTS_BROADCAST   = 'results_broadcast';
 
 	/**
+	 * Ordered list of template kinds exposed in the Settings « E-mails »
+	 * tab. Each entry maps the technical kind to a merchant-facing label
+	 * + short helper text describing when this template is sent + which
+	 * placeholders are available.
+	 *
+	 * @return array<int,array{kind:string,label:string,description:string,placeholders:string[]}>
+	 */
+	public static function kinds_for_admin() : array {
+		return [
+			[
+				'kind'         => self::KIND_PARTICIPANT_CONFIRM,
+				'label'        => __( 'Participant confirmation', 'pay4all-win' ),
+				'description'  => __( 'Sent to the participant right after their entry is recorded.', 'pay4all-win' ),
+				'placeholders' => [ '{title}', '{firstname}', '{lastname}', '{email}', '{city}', '{country}', '{question}', '{site_name}' ],
+			],
+			[
+				'kind'         => self::KIND_ADMIN_NEW_ENTRY,
+				'label'        => __( 'Admin notification (new entry)', 'pay4all-win' ),
+				'description'  => __( 'Sent to the merchant notification e-mail on every new entry. Always uses the primary language.', 'pay4all-win' ),
+				'placeholders' => [ '{title}', '{firstname}', '{lastname}', '{email}', '{city}', '{country}', '{question}', '{admin_url}', '{site_name}' ],
+			],
+			[
+				'kind'         => self::KIND_WINNER_NOTIFY,
+				'label'        => __( 'Winner notification', 'pay4all-win' ),
+				'description'  => __( 'Sent to each winner when the merchant runs the random draw.', 'pay4all-win' ),
+				'placeholders' => [ '{title}', '{firstname}', '{lastname}', '{email}', '{site_name}' ],
+			],
+			[
+				'kind'         => self::KIND_RESULTS_BROADCAST,
+				'label'        => __( 'Results broadcast', 'pay4all-win' ),
+				'description'  => __( 'Optional broadcast to every participant, listing the winners.', 'pay4all-win' ),
+				'placeholders' => [ '{title}', '{firstname}', '{lastname}', '{winners_list_html}', '{site_name}' ],
+			],
+		];
+	}
+
+	/**
+	 * Default subject for a given kind × lang - used both by the send path
+	 * (as fallback when the merchant hasn't overridden) and by the settings
+	 * UI (as the placeholder / reset value).
+	 */
+	public static function default_subject( string $kind, string $lang ) : string {
+		$all = self::templates_subject();
+		return (string) ( $all[ $kind ][ $lang ] ?? $all[ $kind ]['fr'] ?? '' );
+	}
+
+	public static function default_body( string $kind, string $lang ) : string {
+		$all = self::templates_body();
+		return (string) ( $all[ $kind ][ $lang ] ?? $all[ $kind ]['fr'] ?? '' );
+	}
+
+	/**
+	 * Reads the merchant override for a template (empty string when the
+	 * merchant hasn't touched it, so the send path can fall back to the
+	 * default_*).
+	 */
+	public static function override_subject( string $kind, string $lang ) : string {
+		$store = Schema::get( 'email_templates', [] );
+		if ( ! is_array( $store ) ) { return ''; }
+		$val = $store[ $kind ][ $lang ]['subject'] ?? '';
+		return is_string( $val ) ? $val : '';
+	}
+
+	public static function override_body( string $kind, string $lang ) : string {
+		$store = Schema::get( 'email_templates', [] );
+		if ( ! is_array( $store ) ) { return ''; }
+		$val = $store[ $kind ][ $lang ]['body'] ?? '';
+		return is_string( $val ) ? $val : '';
+	}
+
+	/**
+	 * Sends a test copy of $kind (using the primary language) to $to. All
+	 * variables are seeded with synthetic values ("Jean Dupont", "Lausanne",
+	 * demo contest title...) so no real entry is touched. Subject is
+	 * prefixed with [TEST] so the recipient's inbox filters can flag it.
+	 */
+	public static function send_test( string $kind, string $to ) : bool {
+		if ( ! is_email( $to ) ) { return false; }
+		$known = [];
+		foreach ( self::kinds_for_admin() as $k ) { $known[] = (string) $k['kind']; }
+		if ( ! in_array( $kind, $known, true ) ) { return false; }
+
+		$lang  = Schema::primary_language();
+		$vars  = self::synthetic_vars( $lang );
+		$body  = self::body( $kind, $lang, $vars );
+		$subj  = self::subject( $kind, $lang, $vars );
+		$subj  = '[' . __( 'TEST', 'pay4all-win' ) . '] ' . $subj;
+
+		return self::send( $to, $subj, $body, self::reply_to_admin() );
+	}
+
+	/**
+	 * Placeholder-friendly synthetic values for the test-send flow. Every
+	 * key that any template can reference must be present here so the
+	 * merchant sees a fully-rendered preview (no {stray_placeholder}
+	 * leaking through).
+	 */
+	private static function synthetic_vars( string $lang ) : array {
+		return [
+			'title'             => __( 'Demo contest', 'pay4all-win' ),
+			'firstname'         => 'Jean',
+			'lastname'          => 'Dupont',
+			'email'             => 'jean.dupont@example.com',
+			'city'              => 'Lausanne',
+			'country'           => 'CH',
+			'question'          => __( 'What is your favourite colour ?', 'pay4all-win' ),
+			'site_name'         => (string) get_bloginfo( 'name' ),
+			'admin_url'         => admin_url( 'edit.php?post_type=' . \Pay4All\Win\PostTypes::CONTEST ),
+			'winners_list_html' => '<ol><li>Alice M.</li><li>Bob D.</li></ol>',
+		];
+	}
+
+	/**
 	 * Sends the participant confirmation. Silently returns on missing
 	 * e-mail. Reply-To is set to the site admin so a « Reply » lands in
 	 * the merchant's inbox rather than in a black hole.
@@ -91,8 +204,13 @@ final class Mailer {
 
 	/** @return string  HTML e-mail body */
 	private static function body( string $kind, string $lang, array $vars ) : string {
-		$templates = self::templates_body();
-		$html = $templates[ $kind ][ $lang ] ?? $templates[ $kind ]['fr'] ?? '';
+		// Merchant override (Settings > E-mails tab) wins over the hardcoded
+		// default. Empty override falls through to the shipped template.
+		$html = self::override_body( $kind, $lang );
+		if ( $html === '' ) {
+			$templates = self::templates_body();
+			$html = $templates[ $kind ][ $lang ] ?? $templates[ $kind ]['fr'] ?? '';
+		}
 
 		$html = strtr( $html, self::placeholders( $vars ) );
 
@@ -109,8 +227,11 @@ final class Mailer {
 	}
 
 	private static function subject( string $kind, string $lang, array $vars ) : string {
-		$subjects = self::templates_subject();
-		$subj = $subjects[ $kind ][ $lang ] ?? $subjects[ $kind ]['fr'] ?? '';
+		$subj = self::override_subject( $kind, $lang );
+		if ( $subj === '' ) {
+			$subjects = self::templates_subject();
+			$subj = $subjects[ $kind ][ $lang ] ?? $subjects[ $kind ]['fr'] ?? '';
+		}
 		$subj = strtr( $subj, self::placeholders( $vars ) );
 		return (string) apply_filters( 'pay4all_win_mail_subject', $subj, $kind, $lang, $vars );
 	}
@@ -211,6 +332,11 @@ final class Mailer {
 	 */
 	private static function winners_list_html( array $winners ) : string {
 		if ( empty( $winners ) ) { return ''; }
+		// Preserve the merchant's draw order (winners_for_contest() returns
+		// rows ordered by winner_rank ASC), so « 1. Alice / 2. Bob » lands
+		// in the same order the merchant sees on the entries screen. The
+		// <ol> also gives the recipient an at-a-glance headcount without
+		// having to count bullets.
 		$items = [];
 		foreach ( $winners as $w ) {
 			$first = (string) ( $w['firstname'] ?? '' );
@@ -218,7 +344,7 @@ final class Mailer {
 			$init  = $last !== '' ? mb_substr( $last, 0, 1 ) . '.' : '';
 			$items[] = '<li>' . esc_html( trim( $first . ' ' . $init ) ) . '</li>';
 		}
-		return '<ul>' . implode( '', $items ) . '</ul>';
+		return '<ol>' . implode( '', $items ) . '</ol>';
 	}
 
 	private static function pick_lang( string $lang ) : string {

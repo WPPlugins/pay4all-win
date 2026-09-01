@@ -1,0 +1,1015 @@
+# Translations for pay4all-win (locale: de_DE).
+# Copyright (C) 2026 Pay4All
+msgid ""
+msgstr ""
+"Project-Id-Version: Pay4All WIN\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: pay4all-win\n"
+
+#: src/Admin/AddOns/Page.php:17
+#: src/Admin/Dashboard/Page.php:14
+#: src/Admin/Entries/Csv.php:29
+#: src/Admin/Entries/Draw.php:27
+#: src/Admin/Entries/Page.php:100
+#: src/Admin/Entries/Page.php:70
+#: src/Admin/Help/Page.php:28
+#: src/Admin/Settings/Page.php:22
+#: src/Admin/Settings/Page.php:32
+msgid "You do not have permission."
+msgstr "Keine Berechtigung."
+
+#: src/Admin/Contests/Editor.php:32
+msgid "Contest settings"
+msgstr "Wettbewerbseinstellungen"
+
+#: src/Admin/Contests/Editor.php:37
+msgid "Title and description"
+msgstr "Titel und Beschreibung"
+
+#: src/Admin/Contests/Editor.php:42
+msgid "Entry form fields"
+msgstr "Felder des Teilnahmeformulars"
+
+#: src/Admin/Contests/Editor.php:47
+msgid "Shortcodes and QR"
+msgstr "Shortcodes und QR"
+
+#: src/Admin/Contests/FieldBuilder.php:36
+msgid "Short text"
+msgstr "Kurzer Text"
+
+#: src/Admin/Contests/FieldBuilder.php:37
+msgid "Long text"
+msgstr "Langer Text"
+
+#: src/Admin/Contests/FieldBuilder.php:38
+#: templates/admin/entries.php:120
+msgid "E-mail"
+msgstr "E-Mail"
+
+#: src/Admin/Contests/FieldBuilder.php:39
+msgid "Phone number"
+msgstr "Telefonnummer"
+
+#: src/Admin/Contests/FieldBuilder.php:40
+msgid "Number"
+msgstr "Zahl"
+
+#: src/Admin/Contests/FieldBuilder.php:41
+msgid "Drop-down"
+msgstr "Auswahlliste"
+
+#: src/Admin/Contests/FieldBuilder.php:42
+msgid "Radio buttons"
+msgstr "Optionsschaltflächen"
+
+#: src/Admin/Contests/FieldBuilder.php:43
+msgid "Checkbox"
+msgstr "Kontrollkästchen"
+
+#: src/Admin/Contests/FieldBuilder.php:44
+msgid "Date"
+msgstr "Datum"
+
+#: src/Admin/Contests/ListTable.php:27
+#: templates/admin/contest-edit-general.php:22
+msgid "Status"
+msgstr "Status"
+
+#: src/Admin/Contests/ListTable.php:28
+msgid "Period"
+msgstr "Zeitraum"
+
+#: src/Admin/Contests/ListTable.php:29
+#: templates/frontend/contest-ended.php:25
+msgid "Winners"
+msgstr "Gewinner"
+
+#: src/Admin/Contests/ListTable.php:30
+#: templates/admin/entries.php:110
+msgid "Entries"
+msgstr "Teilnahmen"
+
+#: src/Admin/Contests/ListTable.php:31
+msgid "Shortcode"
+msgstr "Shortcode"
+
+#: src/Admin/Contests/ListTable.php:47
+msgid "not set"
+msgstr "nicht festgelegt"
+
+#: src/Admin/Contests/ListTable.php:57
+msgid "(drawn)"
+msgstr "(gezogen)"
+
+#: src/Admin/Contests/ListTable.php:74
+msgid "Draft"
+msgstr "Entwurf"
+
+#: src/Admin/Contests/ListTable.php:75
+#: src/Admin/PostStates.php:25
+#: templates/admin/contest-edit-general.php:15
+msgid "Scheduled"
+msgstr "Geplant"
+
+#: src/Admin/Contests/ListTable.php:76
+#: src/Admin/PostStates.php:26
+#: templates/admin/contest-edit-general.php:16
+msgid "Active"
+msgstr "Aktiv"
+
+#: src/Admin/Contests/ListTable.php:77
+#: src/Admin/PostStates.php:27
+#: templates/admin/contest-edit-general.php:17
+msgid "Ended"
+msgstr "Beendet"
+
+#: src/Admin/Entries/Csv.php:36
+#: src/Admin/Entries/Page.php:75
+#: src/Frontend/Endpoint.php:43
+#: src/Frontend/Shortcode.php:41
+#: src/Frontend/ShortcodeQr.php:39
+#: src/Frontend/Submission.php:47
+#: src/Lib/QrRenderer.php:85
+msgid "Contest not found."
+msgstr "Wettbewerb nicht gefunden."
+
+#: src/Admin/Entries/Page.php:33
+#: src/Admin/Entries/Page.php:34
+msgid "Contest entries"
+msgstr "Wettbewerbsteilnahmen"
+
+#: src/Admin/Entries/Page.php:62
+msgid "Entries & Draw winners"
+msgstr "Teilnahmen und Gewinner ziehen"
+
+#: src/Admin/Menu.php:36
+#: src/Admin/Menu.php:73
+#: src/Admin/Menu.php:74
+#: templates/admin/dashboard.php:45
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: src/Admin/Menu.php:45
+#: src/Admin/Menu.php:46
+msgid "Pay4All WIN"
+msgstr "Pay4All WIN"
+
+#: src/Admin/Menu.php:56
+#: src/Admin/Menu.php:57
+msgid "Dashboard"
+msgstr "Übersicht"
+
+#: src/Admin/Menu.php:65
+#: src/Admin/Menu.php:66
+#: src/PostTypes.php:25
+#: templates/admin/dashboard.php:21
+msgid "Contests"
+msgstr "Wettbewerbe"
+
+#: src/Admin/Menu.php:82
+#: src/Admin/Menu.php:83
+#: templates/admin/help.php:23
+msgid "Help"
+msgstr "Hilfe"
+
+#: src/Admin/Menu.php:91
+#: src/Admin/Menu.php:92
+msgid "Add-ons"
+msgstr "Erweiterungen"
+
+#: src/Domain/Contest.php:183
+#: templates/admin/contest-edit-translations.php:75
+msgid "Enter the contest"
+msgstr "Am Wettbewerb teilnehmen"
+
+#: src/Frontend/Assets.php:57
+#: src/Frontend/Endpoint.php:65
+msgid "Sending..."
+msgstr "Wird gesendet..."
+
+#: src/Frontend/Assets.php:58
+#: src/Frontend/Endpoint.php:66
+msgid "Network error. Please try again."
+msgstr "Netzwerkfehler. Bitte erneut versuchen."
+
+#: src/Frontend/Assets.php:59
+#: src/Frontend/Endpoint.php:67
+#: src/Frontend/Submission.php:201
+msgid "Thank you! Your entry has been recorded."
+msgstr "Vielen Dank! Ihre Teilnahme wurde erfasst."
+
+#: src/Frontend/Endpoint.php:128
+#: src/PostTypes.php:26
+msgid "Contest"
+msgstr "Wettbewerb"
+
+#: src/Frontend/Shortcode.php:122
+msgid "The contest opens on %s."
+msgstr "Der Wettbewerb startet am %s."
+
+#: src/Frontend/Shortcode.php:69
+msgid "This contest is not published yet."
+msgstr "Dieser Wettbewerb ist noch nicht veröffentlicht."
+
+#: src/Frontend/Shortcode.php:82
+#: src/Frontend/Submission.php:68
+msgid "This contest has reached its maximum number of participants."
+msgstr "Dieser Wettbewerb hat die maximale Teilnehmerzahl erreicht."
+
+#: src/Frontend/ShortcodeQr.php:52
+#: templates/admin/contest-edit-shortcodes.php:37
+msgid "QR code"
+msgstr "QR-Code"
+
+#: src/Frontend/Submission.php:101
+msgid "A valid ZIP code is required."
+msgstr "Eine gültige Postleitzahl ist erforderlich."
+
+#: src/Frontend/Submission.php:105
+msgid "You must accept the terms."
+msgstr "Sie müssen die Bedingungen akzeptieren."
+
+#: src/Frontend/Submission.php:135
+msgid "Please fix the highlighted fields."
+msgstr "Bitte korrigieren Sie die markierten Felder."
+
+#: src/Frontend/Submission.php:143
+msgid "You have already entered this contest with this e-mail address."
+msgstr "Sie haben mit dieser E-Mail-Adresse bereits an diesem Wettbewerb teilgenommen."
+
+#: src/Frontend/Submission.php:170
+msgid "Unable to record your entry. Please try again."
+msgstr "Ihre Teilnahme konnte nicht erfasst werden. Bitte erneut versuchen."
+
+#: src/Frontend/Submission.php:244
+msgid "This field is required."
+msgstr "Dieses Feld ist erforderlich."
+
+#: src/Frontend/Submission.php:42
+msgid "Thank you."
+msgstr "Vielen Dank."
+
+#: src/Frontend/Submission.php:55
+msgid "Security check failed. Please refresh the page."
+msgstr "Sicherheitsprüfung fehlgeschlagen. Bitte laden Sie die Seite neu."
+
+#: src/Frontend/Submission.php:61
+msgid "This contest is not open right now."
+msgstr "Dieser Wettbewerb ist derzeit nicht geöffnet."
+
+#: src/Frontend/Submission.php:77
+msgid "Too many attempts. Please try again later."
+msgstr "Zu viele Versuche. Bitte später erneut versuchen."
+
+#: src/Frontend/Submission.php:99
+msgid "A valid e-mail address is required."
+msgstr "Eine gültige E-Mail-Adresse ist erforderlich."
+
+#: src/Lib/QrRenderer.php:70
+msgid "Permission denied."
+msgstr "Zugriff verweigert."
+
+#: src/Lib/QrRenderer.php:79
+msgid "Invalid slug."
+msgstr "Ungültiger Slug."
+
+#: src/PostTypes.php:27
+msgid "Add a contest"
+msgstr "Wettbewerb hinzufügen"
+
+#: src/PostTypes.php:28
+msgid "Edit contest"
+msgstr "Wettbewerb bearbeiten"
+
+#: src/PostTypes.php:29
+msgid "New contest"
+msgstr "Neuer Wettbewerb"
+
+#: src/PostTypes.php:30
+msgid "Search a contest"
+msgstr "Wettbewerb suchen"
+
+#: src/PostTypes.php:31
+msgid "No contests yet."
+msgstr "Noch keine Wettbewerbe vorhanden."
+
+#: src/Services/Mailer.php:124
+#: src/Services/Mailer.php:127
+msgid "Confirmation - {title}"
+msgstr "Bestätigung - {title}"
+
+#: src/Services/Mailer.php:125
+msgid "Bestätigung - {title}"
+msgstr "Bestätigung - {title}"
+
+#: src/Services/Mailer.php:126
+msgid "Conferma - {title}"
+msgstr "Conferma - {title}"
+
+#: src/Services/Mailer.php:130
+#: src/Services/Mailer.php:131
+#: src/Services/Mailer.php:132
+#: src/Services/Mailer.php:133
+msgid "New contest entry - {title}"
+msgstr "Neue Wettbewerbsteilnahme - {title}"
+
+#: src/Services/Mailer.php:136
+#: src/Services/Mailer.php:139
+msgid "You won! - {title}"
+msgstr "Sie haben gewonnen! - {title}"
+
+#: src/Services/Mailer.php:137
+msgid "Sie haben gewonnen! - {title}"
+msgstr "Sie haben gewonnen! - {title}"
+
+#: src/Services/Mailer.php:138
+msgid "Hai vinto! - {title}"
+msgstr "Hai vinto! - {title}"
+
+#: src/Services/Mailer.php:142
+#: src/Services/Mailer.php:145
+msgid "Contest results - {title}"
+msgstr "Gewinnspiel-Ergebnisse - {title}"
+
+#: src/Services/Mailer.php:143
+msgid "Gewinnspiel-Ergebnisse - {title}"
+msgstr "Gewinnspiel-Ergebnisse - {title}"
+
+#: src/Services/Mailer.php:144
+msgid "Risultati del concorso - {title}"
+msgstr "Risultati del concorso - {title}"
+
+#: templates/admin/addons.php:13
+msgid "Pay4All Shop"
+msgstr "Pay4All Shop"
+
+#: templates/admin/addons.php:14
+msgid "Order forms + customer directory. Contest entries are auto-synced when Shop is installed."
+msgstr "Bestellformulare und Kundenverzeichnis. Wettbewerbsteilnahmen werden automatisch synchronisiert, wenn Shop installiert ist."
+
+#: templates/admin/addons.php:20
+msgid "Pay4All for TWINT"
+msgstr "Pay4All für TWINT"
+
+#: templates/admin/addons.php:21
+msgid "Automated TWINT payments on your forms and WooCommerce checkout."
+msgstr "Automatisierte TWINT-Zahlungen auf Ihren Formularen und im WooCommerce-Checkout."
+
+#: templates/admin/addons.php:27
+msgid "Pay4All Stripe"
+msgstr "Pay4All Stripe"
+
+#: templates/admin/addons.php:28
+msgid "Card payment via Stripe Checkout (Visa, Mastercard, Apple Pay, Google Pay)."
+msgstr "Kartenzahlung via Stripe Checkout (Visa, Mastercard, Apple Pay, Google Pay)."
+
+#: templates/admin/addons.php:34
+msgid "Pay4All for myPOS"
+msgstr "Pay4All für myPOS"
+
+#: templates/admin/addons.php:35
+msgid "Card, TWINT, iDEAL, Satispay via myPOS Virtual - free, no license."
+msgstr "Karte, TWINT, iDEAL, Satispay via myPOS Virtual - kostenlos, ohne Lizenz."
+
+#: templates/admin/addons.php:41
+msgid "Pay4All Age Verification"
+msgstr "Pay4All Altersverifikation"
+
+#: templates/admin/addons.php:42
+msgid "Age verification via ID document and selfie, cross-device QR flow."
+msgstr "Altersverifikation per Ausweisdokument und Selfie, Cross-Device-QR-Ablauf."
+
+#: templates/admin/addons.php:50
+msgid "Pay4All add-ons"
+msgstr "Pay4All-Erweiterungen"
+
+#: templates/admin/addons.php:53
+msgid "These plugins complement Pay4All WIN. Each add-on is independent: install only the ones you need."
+msgstr "Diese Plugins ergänzen Pay4All WIN. Jede Erweiterung ist unabhängig: Installieren Sie nur die, die Sie benötigen."
+
+#: templates/admin/addons.php:66
+msgid "Active on this site."
+msgstr "Auf dieser Website aktiv."
+
+#: templates/admin/addons.php:71
+msgid "Install from WordPress"
+msgstr "Aus WordPress installieren"
+
+#: templates/admin/addons.php:75
+msgid "Learn more"
+msgstr "Mehr erfahren"
+
+#: templates/admin/contest-edit-fields.php:10
+#: templates/admin/contest-edit-shortcodes.php:13
+#: templates/admin/contest-edit-translations.php:11
+msgid "French"
+msgstr "Französisch"
+
+#: templates/admin/contest-edit-fields.php:109
+#: templates/admin/contest-edit-fields.php:225
+msgid "Width"
+msgstr "Breite"
+
+#: templates/admin/contest-edit-fields.php:11
+#: templates/admin/contest-edit-shortcodes.php:14
+#: templates/admin/contest-edit-translations.php:12
+msgid "German"
+msgstr "Deutsch"
+
+#: templates/admin/contest-edit-fields.php:12
+#: templates/admin/contest-edit-shortcodes.php:15
+#: templates/admin/contest-edit-translations.php:13
+msgid "Italian"
+msgstr "Italienisch"
+
+#: templates/admin/contest-edit-fields.php:122
+#: templates/admin/contest-edit-fields.php:126
+#: templates/admin/contest-edit-fields.php:237
+#: templates/admin/contest-edit-fields.php:70
+msgid "Required"
+msgstr "Pflichtfeld"
+
+#: templates/admin/contest-edit-fields.php:13
+#: templates/admin/contest-edit-shortcodes.php:16
+#: templates/admin/contest-edit-translations.php:14
+msgid "English"
+msgstr "Englisch"
+
+#: templates/admin/contest-edit-fields.php:140
+#: templates/admin/contest-edit-fields.php:248
+msgid "Label (%s)"
+msgstr "Beschriftung (%s)"
+
+#: templates/admin/contest-edit-fields.php:158
+#: templates/admin/contest-edit-fields.php:260
+msgid "Options (one per line)"
+msgstr "Optionen (eine pro Zeile)"
+
+#: templates/admin/contest-edit-fields.php:170
+msgid "-- Type --"
+msgstr "-- Typ --"
+
+#: templates/admin/contest-edit-fields.php:178
+msgid "Add a field"
+msgstr "Feld hinzufügen"
+
+#: templates/admin/contest-edit-fields.php:185
+#: templates/admin/contest-edit-fields.php:51
+msgid "Drag to reorder"
+msgstr "Zum Umsortieren ziehen"
+
+#: templates/admin/contest-edit-fields.php:191
+msgid "New field"
+msgstr "Neues Feld"
+
+#: templates/admin/contest-edit-fields.php:205
+#: templates/admin/contest-edit-fields.php:77
+msgid "Edit"
+msgstr "Bearbeiten"
+
+#: templates/admin/contest-edit-fields.php:207
+#: templates/admin/contest-edit-fields.php:80
+msgid "Delete this field"
+msgstr "Dieses Feld löschen"
+
+#: templates/admin/contest-edit-fields.php:21
+#: templates/admin/contest-edit-translations.php:20
+msgid "Translate in:"
+msgstr "Übersetzen in:"
+
+#: templates/admin/contest-edit-fields.php:214
+#: templates/admin/contest-edit-fields.php:90
+msgid "Type"
+msgstr "Typ"
+
+#: templates/admin/contest-edit-general.php:14
+msgid "Draft (missing dates)"
+msgstr "Entwurf (Daten fehlen)"
+
+#: templates/admin/contest-edit-general.php:27
+msgid "Winners drawn"
+msgstr "Gewinner gezogen"
+
+#: templates/admin/contest-edit-general.php:33
+msgid "%d entry"
+msgid_plural "%d entries"
+msgstr[0] "%d Teilnahme"
+msgstr[1] "%d Teilnahmen"
+
+#: templates/admin/contest-edit-general.php:40
+msgid "Start date"
+msgstr "Startdatum"
+
+#: templates/admin/contest-edit-general.php:49
+msgid "End date"
+msgstr "Enddatum"
+
+#: templates/admin/contest-edit-general.php:55
+msgid "Once the end date is passed, the entry form is replaced by a \"Contest ended\" panel."
+msgstr "Nach Ablauf des Enddatums wird das Teilnahmeformular durch ein Panel „Wettbewerb beendet“ ersetzt."
+
+#: templates/admin/contest-edit-general.php:61
+msgid "Number of winners"
+msgstr "Anzahl Gewinner"
+
+#: templates/admin/contest-edit-general.php:69
+msgid "The winners have already been drawn - reset the draw first to change this number."
+msgstr "Die Gewinner wurden bereits gezogen - setzen Sie die Ziehung zurück, um diese Zahl zu ändern."
+
+#: templates/admin/contest-edit-general.php:73
+msgid "How many winners to draw at random when you click the \"Draw winners\" button."
+msgstr "Anzahl der zufällig zu ziehenden Gewinner, wenn Sie auf „Gewinner ziehen“ klicken."
+
+#: templates/admin/contest-edit-general.php:80
+msgid "Maximum participants"
+msgstr "Maximale Teilnehmerzahl"
+
+#: templates/admin/contest-edit-general.php:87
+msgid "Cap on the number of entries. Set to 0 for unlimited. Once reached, the form shows a \"Contest full\" message."
+msgstr "Obergrenze für die Anzahl der Teilnahmen. Auf 0 setzen für unbegrenzt. Wird das Limit erreicht, zeigt das Formular die Meldung „Wettbewerb voll“ an."
+
+#: templates/admin/contest-edit-general.php:92
+msgid "Public results"
+msgstr "Öffentliche Ergebnisse"
+
+#: templates/admin/contest-edit-general.php:96
+msgid "Show the winners publicly on the contest page after the draw"
+msgstr "Gewinner nach der Ziehung öffentlich auf der Wettbewerbsseite anzeigen"
+
+#: templates/admin/contest-edit-general.php:99
+msgid "Displays the first name and the last-name initial (e.g. \"Jean D.\") to respect privacy."
+msgstr "Zeigt den Vornamen und die Initiale des Nachnamens (z. B. „Jean D.“), um die Privatsphäre zu wahren."
+
+#: templates/admin/contest-edit-shortcodes.php:29
+msgid "Inline form"
+msgstr "Inline-Formular"
+
+#: templates/admin/contest-edit-shortcodes.php:62
+msgid "Download the QR code"
+msgstr "QR-Code herunterladen"
+
+#: templates/admin/contest-edit-shortcodes.php:67
+msgid "Preview"
+msgstr "Vorschau"
+
+#: templates/admin/contest-edit-translations.php:41
+msgid "Contest title"
+msgstr "Wettbewerbstitel"
+
+#: templates/admin/contest-edit-translations.php:51
+msgid "Description"
+msgstr "Beschreibung"
+
+#: templates/admin/contest-edit-translations.php:69
+msgid "Submit button label"
+msgstr "Beschriftung des Absende-Buttons"
+
+#: templates/admin/contest-edit-translations.php:77
+msgid "Leave empty to use the default label."
+msgstr "Leer lassen, um die Standardbeschriftung zu verwenden."
+
+#: templates/admin/dashboard.php:13
+msgid "Pay4All WIN - Dashboard"
+msgstr "Pay4All WIN - Übersicht"
+
+#: templates/admin/dashboard.php:16
+msgid "Create multilingual online contests, share them by shortcode or QR code, and draw random winners in one click."
+msgstr "Erstellen Sie mehrsprachige Online-Gewinnspiele, teilen Sie sie per Shortcode oder QR-Code und ziehen Sie mit einem Klick Zufallsgewinner."
+
+#: templates/admin/dashboard.php:25
+msgid "Published"
+msgstr "Veröffentlicht"
+
+#: templates/admin/dashboard.php:29
+msgid "Drafts"
+msgstr "Entwürfe"
+
+#: templates/admin/dashboard.php:37
+msgid "Create a new contest"
+msgstr "Neuen Wettbewerb erstellen"
+
+#: templates/admin/dashboard.php:41
+msgid "Manage contests"
+msgstr "Wettbewerbe verwalten"
+
+#: templates/admin/entries.php:100
+msgid "A draw has already been performed. Reset it to change the winners count or run a new draw."
+msgstr "Eine Ziehung wurde bereits durchgeführt. Setzen Sie sie zurück, um die Anzahl Gewinner zu ändern oder eine neue Ziehung zu starten."
+
+#: templates/admin/entries.php:103
+msgid "Reset the current winners? They will lose their status."
+msgstr "Aktuelle Gewinner zurücksetzen? Sie verlieren ihren Status."
+
+#: templates/admin/entries.php:104
+msgid "Reset the draw"
+msgstr "Ziehung zurücksetzen"
+
+#: templates/admin/entries.php:113
+msgid "No entries yet."
+msgstr "Noch keine Teilnahmen."
+
+#: templates/admin/entries.php:118
+msgid "Rank"
+msgstr "Rang"
+
+#: templates/admin/entries.php:119
+msgid "Name"
+msgstr "Name"
+
+#: templates/admin/entries.php:121
+msgid "City"
+msgstr "Ort"
+
+#: templates/admin/entries.php:122
+msgid "Country"
+msgstr "Land"
+
+#: templates/admin/entries.php:123
+msgid "Submitted"
+msgstr "Eingereicht"
+
+#: templates/admin/entries.php:124
+msgid "Actions"
+msgstr "Aktionen"
+
+#: templates/admin/entries.php:155
+msgid "Delete this entry?"
+msgstr "Diese Teilnahme löschen?"
+
+#: templates/admin/entries.php:162
+msgid "Delete"
+msgstr "Löschen"
+
+#: templates/admin/entries.php:21
+msgid "Entries - %s"
+msgstr "Teilnahmen - %s"
+
+#: templates/admin/entries.php:27
+msgid "Back to the contest"
+msgstr "Zurück zum Wettbewerb"
+
+#: templates/admin/entries.php:30
+msgid "Export CSV"
+msgstr "CSV exportieren"
+
+#: templates/admin/entries.php:36
+msgid "Winners drawn."
+msgstr "Gewinner gezogen."
+
+#: templates/admin/entries.php:40
+msgid "Draw reset. You can run the draw again."
+msgstr "Ziehung zurückgesetzt. Sie können die Ziehung erneut starten."
+
+#: templates/admin/entries.php:44
+msgid "No entries to draw from."
+msgstr "Keine Teilnahmen für die Ziehung vorhanden."
+
+#: templates/admin/entries.php:48
+msgid "Not enough entries for the number of winners requested."
+msgstr "Nicht genügend Teilnahmen für die angeforderte Anzahl Gewinner."
+
+#: templates/admin/entries.php:54
+msgid "Entry deleted."
+msgstr "Teilnahme gelöscht."
+
+#: templates/admin/entries.php:59
+msgid "Draw the winners"
+msgstr "Gewinner ziehen"
+
+#: templates/admin/entries.php:65
+msgid "%1$d entries collected. Number of winners set on the contest editor: %2$d."
+msgstr "%1$d Teilnahmen erfasst. Anzahl der im Wettbewerbseditor festgelegten Gewinner: %2$d."
+
+#: templates/admin/entries.php:83
+msgid "Send a \"You won\" e-mail to the drawn winners."
+msgstr "E-Mail „Sie haben gewonnen“ an die gezogenen Gewinner senden."
+
+#: templates/admin/entries.php:89
+msgid "Send a \"Contest results\" e-mail to every participant (winners + non-winners)."
+msgstr "E-Mail „Wettbewerbsergebnisse“ an alle Teilnehmenden senden (Gewinner und Nicht-Gewinner)."
+
+#: templates/admin/entries.php:94
+msgid "Draw the winners now?"
+msgstr "Gewinner jetzt ziehen?"
+
+#: templates/admin/entries.php:95
+msgid "Draw now"
+msgstr "Jetzt ziehen"
+
+#: templates/admin/help.php:16
+msgid "Pay4All WIN question - %s"
+msgstr "Frage zu Pay4All WIN - %s"
+
+#: templates/admin/help.php:26
+msgid "Documentation"
+msgstr "Dokumentation"
+
+#: templates/admin/help.php:27
+msgid "Guides and video tutorials are available on Pay4All.net."
+msgstr "Anleitungen und Video-Tutorials sind auf Pay4All.net verfügbar."
+
+#: templates/admin/help.php:32
+msgid "Open documentation"
+msgstr "Dokumentation öffnen"
+
+#: templates/admin/help.php:38
+msgid "Contact Pay4All support"
+msgstr "Pay4All-Support kontaktieren"
+
+#: templates/admin/help.php:43
+msgid "Questions and feature requests are welcome by e-mail at %s. Clicking the button below opens your local mail client - no data is sent through this plugin."
+msgstr "Fragen und Funktionswünsche sind per E-Mail an %s willkommen. Ein Klick auf die untenstehende Schaltfläche öffnet Ihr lokales E-Mail-Programm - über dieses Plugin werden keine Daten gesendet."
+
+#: templates/admin/help.php:51
+msgid "Write to support"
+msgstr "An den Support schreiben"
+
+#: templates/admin/settings.php:101
+msgid "Uninstall"
+msgstr "Deinstallation"
+
+#: templates/admin/settings.php:106
+msgid "Delete contests, entries and settings when the plugin is uninstalled"
+msgstr "Wettbewerbe, Teilnahmen und Einstellungen beim Deinstallieren des Plugins löschen"
+
+#: templates/admin/settings.php:109
+msgid "Off by default. Turn on only if you want a clean removal (no recovery afterwards)."
+msgstr "Standardmäßig deaktiviert. Nur aktivieren, wenn Sie eine saubere Entfernung wünschen (keine Wiederherstellung danach möglich)."
+
+#: templates/admin/settings.php:119
+msgid "Enabled languages"
+msgstr "Aktivierte Sprachen"
+
+#: templates/admin/settings.php:132
+msgid "Pick at least one language. Each contest can then set a title and description per enabled language."
+msgstr "Wählen Sie mindestens eine Sprache. Jeder Wettbewerb kann dann pro aktivierter Sprache einen Titel und eine Beschreibung festlegen."
+
+#: templates/admin/settings.php:138
+msgid "Primary language"
+msgstr "Hauptsprache"
+
+#: templates/admin/settings.php:150
+msgid "Used as fallback when a contest is missing a translation."
+msgstr "Wird als Rückfall verwendet, wenn ein Wettbewerb keine Übersetzung hat."
+
+#: templates/admin/settings.php:159
+msgid "Save settings"
+msgstr "Einstellungen speichern"
+
+#: templates/admin/settings.php:19
+msgid "Pay4All WIN - Settings"
+msgstr "Pay4All WIN - Einstellungen"
+
+#: templates/admin/settings.php:23
+msgid "Settings saved."
+msgstr "Einstellungen gespeichert."
+
+#: templates/admin/settings.php:30
+msgid "General"
+msgstr "Allgemein"
+
+#: templates/admin/settings.php:35
+msgid "Languages"
+msgstr "Sprachen"
+
+#: templates/admin/settings.php:49
+msgid "Admin notification e-mail"
+msgstr "E-Mail für Admin-Benachrichtigungen"
+
+#: templates/admin/settings.php:62
+msgid "Receives one e-mail per new contest entry. Defaults to the site admin e-mail. Leave empty to disable."
+msgstr "Erhält eine E-Mail pro neuer Wettbewerbsteilnahme. Standardmäßig die Admin-E-Mail-Adresse der Website. Leer lassen, um zu deaktivieren."
+
+#: templates/admin/settings.php:67
+msgid "Default button background"
+msgstr "Standard-Hintergrund des Buttons"
+
+#: templates/admin/settings.php:74
+msgid "Default button text"
+msgstr "Standard-Buttontext"
+
+#: templates/admin/settings.php:81
+msgid "Default page background"
+msgstr "Standard-Seitenhintergrund"
+
+#: templates/admin/settings.php:86
+msgid "Applies to the standalone entry page reached by scanning the QR code."
+msgstr "Gilt für die eigenständige Teilnahmeseite, die per QR-Code-Scan aufgerufen wird."
+
+#: templates/admin/settings.php:91
+msgid "Default page text"
+msgstr "Standard-Seitentext"
+
+#: templates/admin/settings.php:96
+msgid "Text colour used on the standalone entry page (labels, titles, description)."
+msgstr "Textfarbe auf der eigenständigen Teilnahmeseite (Beschriftungen, Titel, Beschreibung)."
+
+#: templates/frontend/contest-ended.php:21
+msgid "This contest is now closed."
+msgstr "Dieser Wettbewerb ist jetzt beendet."
+
+
+#: src/Admin/Contests/FieldBuilder.php
+msgid "Address (Pay4All Shop)"
+msgstr "Adresse (Pay4All Shop)"
+
+#: src/Admin/Contests/FieldBuilder.php
+msgid "ZIP code (Pay4All Shop)"
+msgstr "PLZ (Pay4All Shop)"
+
+#: src/Admin/Contests/FieldBuilder.php
+msgid "City (Pay4All Shop)"
+msgstr "Ort (Pay4All Shop)"
+
+#: src/Admin/Contests/FieldBuilder.php
+msgid "Country (Pay4All Shop)"
+msgstr "Land (Pay4All Shop)"
+
+#: src/Admin/Contests/FieldBuilder.php
+msgid "Contest question"
+msgstr "Gewinnspielfrage"
+
+#: src/Admin/Contests/FieldBuilder.php
+msgid "Contact-details field types"
+msgstr "Kontaktdaten-Feldtypen"
+
+#: src/Admin/Contests/FieldBuilder.php
+msgid "Standard field types"
+msgstr "Standard-Feldtypen"
+
+#: templates/admin/contest-edit-fields.php
+msgid "This field cannot be deleted"
+msgstr "Dieses Feld kann nicht gelöscht werden"
+
+#: src/Services/Mailer.php templates/admin/settings.php
+msgid "E-mails"
+msgstr "E-Mails"
+
+#: src/Services/Mailer.php templates/admin/settings.php
+msgid "Participant confirmation"
+msgstr "Teilnahmebestätigung"
+
+#: src/Services/Mailer.php templates/admin/settings.php
+msgid "Sent to the participant right after their entry is recorded."
+msgstr "Wird direkt nach der Erfassung der Teilnahme an den Teilnehmer gesendet."
+
+#: src/Services/Mailer.php templates/admin/settings.php
+msgid "Admin notification (new entry)"
+msgstr "Admin-Benachrichtigung (neue Teilnahme)"
+
+#: src/Services/Mailer.php templates/admin/settings.php
+msgid "Sent to the merchant notification e-mail on every new entry. Always uses the primary language."
+msgstr "Wird bei jeder neuen Teilnahme an die Benachrichtigungsadresse des Händlers gesendet. Verwendet immer die Hauptsprache."
+
+#: src/Services/Mailer.php templates/admin/settings.php
+msgid "Winner notification"
+msgstr "Gewinnerbenachrichtigung"
+
+#: src/Services/Mailer.php templates/admin/settings.php
+msgid "Sent to each winner when the merchant runs the random draw."
+msgstr "Wird an jeden Gewinner gesendet, wenn der Händler die Verlosung durchführt."
+
+#: src/Services/Mailer.php templates/admin/settings.php
+msgid "Results broadcast"
+msgstr "Ergebnis-Rundmail"
+
+#: src/Services/Mailer.php templates/admin/settings.php
+msgid "Optional broadcast to every participant, listing the winners."
+msgstr "Optionaler Rundversand an alle Teilnehmer mit der Gewinnerliste."
+
+#: src/Services/Mailer.php templates/admin/settings.php
+msgid "Customise the transactional e-mails Pay4All WIN sends. Leaving a subject or body empty falls back to the shipped default in that language. Placeholders like {title} or {firstname} are replaced at send time."
+msgstr "Passen Sie die Transaktions-E-Mails an, die Pay4All WIN versendet. Ein leeres Betreff- oder Textfeld verwendet die Standardvorlage in dieser Sprache. Platzhalter wie {title} oder {firstname} werden beim Versand ersetzt."
+
+#: src/Services/Mailer.php templates/admin/settings.php
+msgid "Available placeholders:"
+msgstr "Verfügbare Platzhalter:"
+
+#: src/Services/Mailer.php templates/admin/settings.php
+msgid "Subject"
+msgstr "Betreff"
+
+#: src/Services/Mailer.php templates/admin/settings.php
+msgid "HTML body"
+msgstr "HTML-Text"
+
+#: src/Services/Mailer.php templates/admin/settings.php
+msgid "Leave empty to use the shipped default (shown as placeholder above)."
+msgstr "Leer lassen, um die Standardvorlage zu verwenden (oben als Platzhalter angezeigt)."
+
+#: src/Services/Mailer.php src/Admin/Settings/Page.php templates/admin/settings.php
+msgid "Test sending"
+msgstr "Testversand"
+
+#: src/Services/Mailer.php src/Admin/Settings/Page.php templates/admin/settings.php
+msgid "E-mails are sent from the WordPress account. For better deliverability, use an SMTP service."
+msgstr "Die E-Mails werden über das WordPress-Konto versendet. Für eine bessere Zustellrate empfehlen wir einen SMTP-Dienst."
+
+#: src/Services/Mailer.php src/Admin/Settings/Page.php templates/admin/settings.php
+msgid "A dummy e-mail is generated with a demo context (\"TEST\" prefix). No real entry is created and no participant is notified."
+msgstr "Es wird eine fiktive E-Mail mit Demokontext (Präfix „TEST\") erstellt. Es wird keine echte Teilnahme erzeugt und kein Teilnehmer benachrichtigt."
+
+#: src/Services/Mailer.php src/Admin/Settings/Page.php templates/admin/settings.php
+msgid "Test e-mail \"%1$s\" sent to %2$s."
+msgstr "Test-E-Mail „%1$s\" wurde an %2$s gesendet."
+
+#: src/Services/Mailer.php src/Admin/Settings/Page.php templates/admin/settings.php
+msgid "Failed to send the test e-mail."
+msgstr "Fehler beim Senden der Test-E-Mail."
+
+#: src/Services/Mailer.php src/Admin/Settings/Page.php templates/admin/settings.php
+msgid "Recipient"
+msgstr "Empfänger"
+
+#: src/Services/Mailer.php src/Admin/Settings/Page.php templates/admin/settings.php
+msgid "Address to which each test e-mail is sent."
+msgstr "Adresse, an die jede Test-E-Mail gesendet wird."
+
+#: src/Services/Mailer.php src/Admin/Settings/Page.php templates/admin/settings.php
+msgid "Action"
+msgstr "Aktion"
+
+#: src/Services/Mailer.php src/Admin/Settings/Page.php templates/admin/settings.php
+msgid "Send a test"
+msgstr "Test senden"
+
+#: src/Services/Mailer.php src/Admin/Settings/Page.php templates/admin/settings.php
+msgid "Save e-mail templates"
+msgstr "E-Mail-Vorlagen speichern"
+
+#: src/Services/Mailer.php src/Admin/Settings/Page.php templates/admin/settings.php
+msgid "Prefilled with the shipped default - edit here to override it for this language."
+msgstr "Mit der Standardvorlage vorbelegt - hier bearbeiten, um sie für diese Sprache zu ändern."
+
+#: src/Services/Mailer.php src/Admin/Settings/Page.php templates/admin/settings.php
+msgid "TEST"
+msgstr "TEST"
+
+#: src/Services/Mailer.php src/Admin/Settings/Page.php templates/admin/settings.php
+msgid "Demo contest"
+msgstr "Demo-Gewinnspiel"
+
+#: src/Services/Mailer.php src/Admin/Settings/Page.php templates/admin/settings.php
+msgid "What is your favourite colour ?"
+msgstr "Was ist Ihre Lieblingsfarbe?"
+
+#: src/Services/Mailer.php src/Admin/Settings/Page.php templates/admin/settings.php
+msgid "Invalid recipient e-mail address."
+msgstr "Ungültige Empfängeradresse."
+
+#: src/Services/Mailer.php src/Admin/Settings/Page.php templates/admin/settings.php
+msgid "Unknown template."
+msgstr "Unbekannte Vorlage."
+
+#: src/Services/Mailer.php src/Admin/Settings/Page.php templates/admin/settings.php
+msgid "The server could not send the e-mail. Check your SMTP / mail server configuration."
+msgstr "Der Server konnte die E-Mail nicht senden. Bitte SMTP-/Mailserver-Konfiguration prüfen."
+
+#: templates/admin/settings.php src/Admin/Settings/Page.php
+msgid "Sending"
+msgstr "Versand"
+
+#: templates/admin/settings.php src/Admin/Settings/Page.php
+msgid "Throttle the « Results broadcast » spooler. When you tick « Notify all participants » on the draw screen, recipients are enqueued into a WP-cron worker that drains one batch every N minutes, so a 10 000-entry contest stays under your SMTP quota and does not time out the request."
+msgstr "Drosselt den Versender für „Ergebnis-Rundmail\". Wenn Sie auf dem Ziehungsbildschirm „Alle Teilnehmer benachrichtigen\" aktivieren, werden die Empfänger in eine Warteschlange gestellt und ein WP-Cron-Worker versendet alle N Minuten einen Stapel, damit ein Gewinnspiel mit 10 000 Teilnahmen unter Ihrem SMTP-Kontingent bleibt und die Anfrage nicht abläuft."
+
+#: templates/admin/settings.php src/Admin/Settings/Page.php
+msgid "E-mails per batch"
+msgstr "E-Mails pro Stapel"
+
+#: templates/admin/settings.php src/Admin/Settings/Page.php
+msgid "Minutes between batches"
+msgstr "Minuten zwischen den Stapeln"
+
+#: templates/admin/settings.php src/Admin/Settings/Page.php
+msgid "Estimated 24h throughput"
+msgstr "Geschätzter Durchsatz pro 24 h"
+
+#: templates/admin/settings.php src/Admin/Settings/Page.php
+msgid "%s e-mails / 24h"
+msgstr "%s E-Mails / 24 h"
+
+#: templates/admin/settings.php
+msgid "This volume exceeds 500 e-mails per 24h. Most shared hosts and free SMTP relays cap outgoing mail at 500/day."
+msgstr "Dieses Volumen überschreitet 500 E-Mails pro 24 h. Die meisten Shared-Hoster und kostenlosen SMTP-Relays begrenzen den Versand auf 500 E-Mails/Tag."
+
+#: src/Admin/Contests/FieldBuilder.php
+msgid "Phone (Pay4All Shop)"
+msgstr "Telefon (Pay4All Shop)"
+
+#: templates/admin/entries.php
+msgid "- A \"You won\" e-mail will be sent to each drawn winner."
+msgstr "- An jeden gezogenen Gewinner wird eine „Sie haben gewonnen!\"-E-Mail gesendet."
+
+#: templates/admin/entries.php
+msgid "- A \"Contest results\" e-mail will be enqueued for every participant (%1$d recipient(s), sent in batches by the cron - may take hours to drain)."
+msgstr "- Eine „Gewinnspiel-Ergebnisse\"-E-Mail wird für jeden Teilnehmer in die Warteschlange gestellt (%1$d Empfänger, in Stapeln vom Cron versendet - die Verarbeitung kann Stunden dauern)."
+
+#: templates/admin/entries.php
+msgid "No e-mail will be sent (both notification options are unchecked)."
+msgstr "Es wird keine E-Mail gesendet (beide Benachrichtigungsoptionen sind nicht aktiviert)."

@@ -135,15 +135,38 @@ final class Contest {
 	}
 
 	/**
-	 * Convenience helper : returns only the merchant-added (non-locked)
-	 * fields. Used for CSV export column discovery.
+	 * Convenience helper : returns only the merchant-added fields, i.e.
+	 * every row whose key is NOT in FieldBuilder::known_keys() (strict
+	 * core + optional-default pay4all-shop fields). Used for CSV export
+	 * column discovery and for the frontend submission handler's generic
+	 * custom-field validation loop.
 	 *
 	 * @return array<int,array<string,mixed>>
 	 */
 	public static function custom_fields( int $id ) : array {
+		$known = \Pay4All\Win\Admin\Contests\FieldBuilder::known_keys();
+		$out   = [];
+		foreach ( self::fields( $id ) as $f ) {
+			$k = (string) ( $f['key'] ?? '' );
+			if ( $k !== '' && ! in_array( $k, $known, true ) ) {
+				$out[] = $f;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Returns the contest fields keyed by their field key for O(1) lookup.
+	 * Used by the submission handler to know which optional-default fields
+	 * are actually present in a given contest (and whether they're required).
+	 *
+	 * @return array<string,array<string,mixed>>
+	 */
+	public static function fields_by_key( int $id ) : array {
 		$out = [];
 		foreach ( self::fields( $id ) as $f ) {
-			if ( empty( $f['locked'] ) ) { $out[] = $f; }
+			$k = (string) ( $f['key'] ?? '' );
+			if ( $k !== '' ) { $out[ $k ] = $f; }
 		}
 		return $out;
 	}

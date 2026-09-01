@@ -4,11 +4,11 @@ Tags: contest, giveaway, sweepstake, form, multilingual
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Run multilingual online contests: build entry forms with drag-and-drop, print QR codes, and draw random winners in one click.
+Run online contests: build forms with drag-and-drop, share them via QR code or shortcode, and draw winners at random in one click.
 
 == Description ==
 
@@ -65,6 +65,11 @@ The complete, non-minified source of this plugin is bundled inside the ZIP itsel
 The QR code encoder at `src/Lib/QrEncoder.php` is an original, from-scratch implementation of ISO/IEC 18004 (byte mode, EC level L, versions 1-9) written under this plugin's own GPL v2 license. No third-party QR library is bundled.
 
 == Changelog ==
+
+= 1.1.0 =
+* Onglet E-mails dans les réglages : test d'envoi + éditeur d'objet et corps HTML par langue avec valeurs par défaut préremplies.
+* Diffusion des résultats déportée sur un cron (lots + minutes configurables, projection 24 h en direct, avertissement au-dessus de 500/jour).
+* Traductions FR/DE/IT complètes + lien « Afficher les détails » sur wp-admin/plugins.php.
 
 = 1.0.0 =
 * Initial release.

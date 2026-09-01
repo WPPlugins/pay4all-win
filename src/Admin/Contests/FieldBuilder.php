@@ -46,13 +46,62 @@ final class FieldBuilder {
 	}
 
 	/**
-	 * Keys of the mandatory core fields. Order here is the default order
-	 * on a freshly-created contest ; the merchant can then reorder them.
+	 * Keys of the STRICTLY LOCKED core fields : the merchant cannot rename
+	 * the type, uncheck required, or delete these. They are also the only
+	 * keys that get re-injected automatically by ensure_core_fields() when
+	 * missing from a saved config.
 	 *
 	 * @return string[]
 	 */
 	public static function core_keys() : array {
-		return [ 'firstname', 'lastname', 'email', 'address', 'pay4allshop_npa', 'city', 'country', 'question', 'terms' ];
+		return [ 'firstname', 'lastname', 'email', 'terms' ];
+	}
+
+	/**
+	 * Additional fields that ship as defaults on a freshly-created contest
+	 * but that the merchant CAN delete (via the × button on the row). Their
+	 * keys are pinned so a merchant who removes then re-adds one via the
+	 * « Add a field » picker (Pay4All-Shop-compatible preset) keeps the
+	 * customer-directory integration wired : entries with `pay4allshop_npa`,
+	 * `address`, `city` and `country` keys sync with the Pay4All Shop
+	 * customer table using the exact same column names.
+	 *
+	 * Order here is the default order on a new contest, sandwiched between
+	 * « email » and « terms » by default_fields().
+	 *
+	 * @return string[]
+	 */
+	public static function optional_default_keys() : array {
+		return [ 'phone', 'address', 'pay4allshop_npa', 'city', 'country', 'question' ];
+	}
+
+	/**
+	 * Every key that has a hardcoded type / default label - locked ones
+	 * PLUS the optional defaults. Used for the sanitize whitelist so a
+	 * re-added optional default keeps its pinned key + type + label.
+	 *
+	 * @return string[]
+	 */
+	public static function known_keys() : array {
+		return array_merge( self::core_keys(), self::optional_default_keys() );
+	}
+
+	/**
+	 * Presets exposed in the « Add a field » picker so a merchant who
+	 * removed an optional default can re-add it with the correct pay4all-shop
+	 * -compatible key + type + default labels in one click.
+	 *
+	 * @return array<string,string>  key => human label (current admin locale)
+	 */
+	public static function preset_options() : array {
+		return [
+			'phone'           => __( 'Phone (Pay4All Shop)', 'pay4all-win' ),
+			'address'         => __( 'Address (Pay4All Shop)', 'pay4all-win' ),
+			'pay4allshop_npa' => __( 'ZIP code (Pay4All Shop)', 'pay4all-win' ),
+			'city'            => __( 'City (Pay4All Shop)', 'pay4all-win' ),
+			'country'         => __( 'Country (Pay4All Shop)', 'pay4all-win' ),
+			'question'        => __( 'Contest question', 'pay4all-win' ),
+		];
 	}
 
 	/**
@@ -66,6 +115,7 @@ final class FieldBuilder {
 			'firstname'       => 'text',
 			'lastname'        => 'text',
 			'email'           => 'email',
+			'phone'           => 'tel',
 			'address'         => 'text',
 			'pay4allshop_npa' => 'npa',
 			'city'            => 'text',
@@ -93,6 +143,9 @@ final class FieldBuilder {
 			],
 			'email' => [
 				'fr' => 'E-mail',      'de' => 'E-Mail',  'it' => 'E-mail',  'en' => 'E-mail',
+			],
+			'phone' => [
+				'fr' => 'Téléphone',   'de' => 'Telefon', 'it' => 'Telefono','en' => 'Phone',
 			],
 			'address' => [
 				'fr' => 'Adresse',     'de' => 'Adresse', 'it' => 'Indirizzo','en' => 'Address',
@@ -140,6 +193,7 @@ final class FieldBuilder {
 			'firstname'       => 50,
 			'lastname'        => 50,
 			'email'           => 100,
+			'phone'           => 100,
 			'address'         => 100,
 			'pay4allshop_npa' => 25,
 			'city'            => 75,
@@ -151,13 +205,24 @@ final class FieldBuilder {
 	}
 
 	public static function default_fields() : array {
-		$out   = [];
-		$types = self::core_types();
-		foreach ( self::core_keys() as $key ) {
+		$out    = [];
+		$types  = self::core_types();
+		$locked = self::core_keys();
+
+		// Canonical seeding order : firstname, lastname, email, then the
+		// optional pay4all-shop fields (address / npa / city / country /
+		// question), then terms as the last row.
+		$order = [ 'firstname', 'lastname', 'email' ];
+		foreach ( self::optional_default_keys() as $k ) { $order[] = $k; }
+		$order[] = 'terms';
+
+		foreach ( $order as $key ) {
 			$out[] = [
 				'key'      => $key,
 				'type'     => $types[ $key ],
-				'locked'   => true,
+				// Only the four strict-core keys are locked ; the others
+				// ship as defaults but can be deleted from the editor.
+				'locked'   => in_array( $key, $locked, true ),
 				'required' => true,
 				'width'    => self::default_width( $key ),
 				'labels'   => [
@@ -170,6 +235,36 @@ final class FieldBuilder {
 			];
 		}
 		return $out;
+	}
+
+	/**
+	 * Builds a single row from a known preset key (address / pay4allshop_npa
+	 * / city / country / question). Used by sanitize() when the picker
+	 * submits a « preset:<key> » request : we honour the pinned key + type
+	 * + default labels so pay4all-shop customer sync keeps working after
+	 * a delete + re-add cycle.
+	 *
+	 * @return array<string,mixed>|null  null if $key is not a known preset.
+	 */
+	public static function preset_row( string $key ) : ?array {
+		$types  = self::core_types();
+		$locked = self::core_keys();
+		if ( ! isset( $types[ $key ] ) ) { return null; }
+		if ( in_array( $key, $locked, true ) ) { return null; }
+		return [
+			'key'      => $key,
+			'type'     => $types[ $key ],
+			'locked'   => false,
+			'required' => true,
+			'width'    => self::default_width( $key ),
+			'labels'   => [
+				'fr' => self::default_label( $key, 'fr' ),
+				'de' => self::default_label( $key, 'de' ),
+				'it' => self::default_label( $key, 'it' ),
+				'en' => self::default_label( $key, 'en' ),
+			],
+			'options'  => [],
+		];
 	}
 
 	/**
@@ -219,6 +314,17 @@ final class FieldBuilder {
 		}
 
 		$core_types = self::core_types();
+
+		// Migration for contests created before the « optional defaults »
+		// split : older configs saved address / pay4allshop_npa / city /
+		// country / question as locked=true. Downgrade them here so the
+		// merchant can now delete them from the editor.
+		foreach ( self::optional_default_keys() as $opt_key ) {
+			if ( isset( $by_key[ $opt_key ] ) && ! empty( $by_key[ $opt_key ]['locked'] ) ) {
+				$by_key[ $opt_key ]['locked'] = false;
+			}
+		}
+
 		foreach ( self::core_keys() as $key ) {
 			if ( isset( $by_key[ $key ] ) ) {
 				// Force locked = true + correct type in case a merchant
@@ -285,14 +391,33 @@ final class FieldBuilder {
 		$types       = self::custom_field_types();
 		$core_types  = self::core_types();
 		$core_keys   = self::core_keys();
+		$known_keys  = self::known_keys();
+		$optional    = self::optional_default_keys();
 
 		foreach ( $rows as $row ) {
 			if ( ! is_array( $row ) ) { continue; }
 
 			$submitted_key = isset( $row['key'] ) ? sanitize_key( (string) $row['key'] ) : '';
-			$is_core       = in_array( $submitted_key, $core_keys, true );
 
-			if ( $is_core ) {
+			// Picker preset injection : the « Add a field » dropdown submits
+			// « preset:<key> » to re-add a pay4all-shop-compatible default
+			// (address / pay4allshop_npa / city / country / question) with
+			// its pinned key + type + default labels.
+			if ( strpos( $submitted_key, 'preset:' ) === 0 ) {
+				$preset_key = substr( $submitted_key, 7 );
+				$preset_row = self::preset_row( $preset_key );
+				if ( $preset_row !== null && ! in_array( $preset_row['key'], $used_keys, true ) ) {
+					$out[]        = $preset_row;
+					$used_keys[]  = $preset_row['key'];
+				}
+				continue;
+			}
+
+			$is_locked_core = in_array( $submitted_key, $core_keys,  true );
+			$is_optional    = in_array( $submitted_key, $optional,   true );
+			$is_known       = in_array( $submitted_key, $known_keys, true );
+
+			if ( $is_known ) {
 				$key  = $submitted_key;
 				$type = $core_types[ $key ];
 			} else {
@@ -301,8 +426,8 @@ final class FieldBuilder {
 
 				$key = $submitted_key;
 				// Custom keys : start with "cf_" prefix. Allocate a random
-				// one when missing or when it clashes with a core key.
-				if ( $key === '' || in_array( $key, $core_keys, true ) ) {
+				// one when missing or when it clashes with a known key.
+				if ( $key === '' || in_array( $key, $known_keys, true ) ) {
 					$key = 'cf_' . substr( md5( wp_json_encode( $row ) . microtime( true ) ), 0, 8 );
 				}
 			}
@@ -332,7 +457,10 @@ final class FieldBuilder {
 			$fallback = $labels[ $primary ] ?? '';
 			foreach ( $labels as $lang => $val ) {
 				if ( $val === '' ) {
-					$labels[ $lang ] = $is_core
+					// Known keys (locked core + optional defaults) have
+					// hardcoded labels ; custom keys fall back to whatever
+					// the merchant typed in the primary language.
+					$labels[ $lang ] = $is_known
 						? self::default_label( $key, (string) $lang )
 						: $fallback;
 				}
@@ -357,18 +485,26 @@ final class FieldBuilder {
 			$out[] = [
 				'key'      => $key,
 				'type'     => $type,
-				'locked'   => $is_core,
-				// Core fields stay required ; custom fields honour the
-				// merchant's checkbox.
-				'required' => $is_core ? true : ! empty( $row['required'] ),
+				// Only the strict core (firstname/lastname/email/terms) is
+				// locked. Optional defaults (address / npa / city / country /
+				// question) are deletable and re-orderable but keep their
+				// pinned key + type when present, so the pay4all-shop
+				// customer sync stays functional.
+				'locked'   => $is_locked_core,
+				// Locked fields stay required. Optional defaults default to
+				// required when re-added but the merchant can flip them off
+				// via the checkbox once present.
+				'required' => $is_locked_core ? true : ! empty( $row['required'] ),
 				'width'    => $width,
 				'labels'   => $labels,
 				'options'  => $options,
 			];
 		}
 
-		// Guarantee all core fields survive even if a merchant hand-edited
-		// the POST payload to strip them.
+		// Guarantee the strict core (firstname/lastname/email/terms) always
+		// survives even if a merchant hand-edited the POST payload to strip
+		// them. Optional defaults are NOT re-injected here — once deleted,
+		// they stay deleted until the merchant re-adds them via the picker.
 		return self::ensure_core_fields( $out );
 	}
 }

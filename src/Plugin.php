@@ -31,6 +31,7 @@ final class Plugin {
 		if ( is_admin() ) {
 			Admin\Assets::register();
 			Admin\Menu::register();
+			Admin\PluginDetails::register();
 			Admin\PostStates::register();
 			Admin\Dashboard\Page::register();
 			Admin\Settings\Page::register();
@@ -45,6 +46,11 @@ final class Plugin {
 		// Frontend + AJAX (registered on every request : shortcodes may be
 		// rendered by REST previews, and the ajax action must exist for
 		// logged-out visitors too).
+		// Cron-backed results-broadcast spooler. Registered on every
+		// request so a cron tick fired outside of admin context still
+		// finds its callback.
+		Services\ResultsBroadcastQueue::register();
+
 		Frontend\Assets::register();
 		Frontend\Shortcode::register();
 		Frontend\ShortcodeQr::register();

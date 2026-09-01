@@ -31,20 +31,44 @@ final class Pay4AllShop {
 			'lastname'      => (string) ( $data['lastname']  ?? '' ),
 			'phone'         => (string) ( $data['phone']     ?? '' ),
 			'lang'          => (string) ( $data['lang']      ?? '' ),
-			// The merchant asked for the contest terms text to carry an
-			// opt-out clause on marketing. When the visitor unticked the
-			// checkbox we flag opt_out_promo = 1 so the shop's newsletter
-			// module skips them by default.
-			'opt_out_promo' => empty( $data['marketing_consent'] ) ? 1 : 0,
+			// Contest terms explicitly cover marketing use (« Votre adresse
+			// e-mail pourra également être utilisée pour vous proposer
+			// occasionnellement des offres... Vous pouvez vous y opposer à
+			// tout moment. »), so submitting the form = opting IN to the
+			// shop's newsletter list. Visitors can always opt out later
+			// via the unsubscribe link on any newsletter send.
+			'opt_out_promo' => 0,
 			'source'        => 'contest',
 			'is_order'      => false,
 		];
 
 		try {
-			call_user_func( [ '\\Pay4All\\Form\\Domain\\Customer', 'upsert' ], $payload );
+			$customer_id = (int) call_user_func( [ '\\Pay4All\\Form\\Domain\\Customer', 'upsert' ], $payload );
+
+			// Second-pass update for the address block. Customer::upsert()
+			// only writes firstname/lastname/phone/lang/opt_out ; every
+			// other column (address/npa/city/country) goes through
+			// update_by_id() which whitelists them AND silently skips any
+			// column that doesn't exist in the shop's schema (standalone
+			// free plugin ships without those columns).
+			if ( $customer_id > 0 && method_exists( '\\Pay4All\\Form\\Domain\\Customer', 'update_by_id' ) ) {
+				$address_payload = array_filter( [
+					'address' => isset( $data['address'] ) ? (string) $data['address'] : null,
+					'npa'     => isset( $data['npa'] )     ? (string) $data['npa']     : null,
+					'city'    => isset( $data['city'] )    ? (string) $data['city']    : null,
+					'country' => isset( $data['country'] ) ? (string) $data['country'] : null,
+				], static function ( $v ) { return $v !== null && $v !== ''; } );
+				if ( ! empty( $address_payload ) ) {
+					call_user_func(
+						[ '\\Pay4All\\Form\\Domain\\Customer', 'update_by_id' ],
+						$customer_id,
+						$address_payload
+					);
+				}
+			}
 		} catch ( \Throwable $e ) {
 			// Never let a shop integration failure break the contest flow.
-			if ( function_exists( 'error_log' ) && WP_DEBUG ) {
+			if ( function_exists( 'error_log' ) && defined( '\\WP_DEBUG' ) && \WP_DEBUG ) {
 				// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- debug channel only.
 				error_log( 'pay4all-win: shop customer upsert failed - ' . $e->getMessage() );
 			}

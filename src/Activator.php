@@ -15,7 +15,7 @@ final class Activator {
 	 * compares this constant to the stored option `pay4all_win_db_version`
 	 * on every boot and re-runs the installer when they diverge.
 	 */
-	public const DB_VERSION = '1';
+	public const DB_VERSION = '2';
 
 	public static function activate() : void {
 		PostTypes::do_register();
@@ -59,6 +59,7 @@ final class Activator {
 			firstname VARCHAR(120) NOT NULL DEFAULT '',
 			lastname VARCHAR(120) NOT NULL DEFAULT '',
 			email VARCHAR(191) NOT NULL,
+			phone VARCHAR(50) NOT NULL DEFAULT '',
 			address VARCHAR(191) NOT NULL DEFAULT '',
 			npa VARCHAR(20) NOT NULL DEFAULT '',
 			city VARCHAR(120) NOT NULL DEFAULT '',

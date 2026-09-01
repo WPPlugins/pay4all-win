@@ -4,6 +4,7 @@ namespace Pay4All\Win\Admin\Entries;
 use Pay4All\Win\Domain\Contest;
 use Pay4All\Win\Domain\Entry;
 use Pay4All\Win\Services\Mailer;
+use Pay4All\Win\Services\ResultsBroadcastQueue;
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -81,12 +82,13 @@ final class Draw {
 
 			if ( $notify_all ) {
 				// All entries (winners + non-winners) get the broadcast so
-				// everyone learns who won at the same time.
-				$all_entries = Entry::list_for_contest( $contest_id, 10000, 0 );
-				foreach ( $all_entries as $entry ) {
-					try { Mailer::send_results_broadcast( $contest_id, $entry, $winners ); }
-					catch ( \Throwable $e ) { /* silent */ }
-				}
+				// everyone learns who won at the same time. Enqueued into
+				// the cron-backed spooler (see ResultsBroadcastQueue) so a
+				// 10 000-entry contest doesn't time out the request AND
+				// stays under the SMTP throttle configured in
+				// Settings > E-mails > Sending.
+				$entry_ids = Entry::ids_for_contest( $contest_id );
+				ResultsBroadcastQueue::enqueue( $contest_id, $entry_ids, $winners );
 			}
 		}
 

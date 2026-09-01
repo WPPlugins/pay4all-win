@@ -44,6 +44,31 @@ final class Schema {
 			// entries table + delete every contest post + delete options.
 			// Off by default so a stray « Delete plugin » never wipes data.
 			'uninstall_delete_data' => false,
+
+			// Throttle for the « Results broadcast » cron dispatcher. When
+			// the merchant kicks off a draw with « notify all participants »,
+			// each entry is enqueued and the cron drains a batch of
+			// `results_batch_size` recipients every `results_batch_delay`
+			// minutes. Defaults match pay4all-form's newsletter spooler
+			// (20 e-mails / 15 min ~= 1920 / 24h) so a shared host stays happy.
+			'results_batch_size'    => 20,
+			'results_batch_delay'   => 15,
+
+			// Merchant overrides for the transactional e-mail templates
+			// shipped by \Pay4All\Win\Services\Mailer. Shape :
+			//   [
+			//     'participant_confirm' => [
+			//       'fr' => [ 'subject' => '...', 'body' => '...' ],
+			//       'de' => [ ... ],
+			//     ],
+			//     'admin_new_entry'   => [ ... ],
+			//     'winner_notify'     => [ ... ],
+			//     'results_broadcast' => [ ... ],
+			//   ]
+			// An empty subject or body means « use the shipped default »
+			// so the merchant only has to override what they actually want
+			// to customise, per language.
+			'email_templates'       => [],
 		];
 	}
 
@@ -72,9 +97,13 @@ final class Schema {
 	 * @return string[]  Two-letter locale codes (fr, de, it, en, ...).
 	 */
 	public static function supported_languages() : array {
+		// Pay4All Shop stores its enabled languages under the `languages`
+		// key of its own settings ; when Shop is installed we defer to it
+		// so a single toggle governs both plugins (Language editor in the
+		// contest editor + language pills in the E-mails tab).
 		if ( class_exists( '\\Pay4All\\Form\\Admin\\Settings\\Schema' )
-			&& method_exists( '\\Pay4All\\Form\\Admin\\Settings\\Schema', 'supported_languages' ) ) {
-			$shop = call_user_func( [ '\\Pay4All\\Form\\Admin\\Settings\\Schema', 'supported_languages' ] );
+			&& method_exists( '\\Pay4All\\Form\\Admin\\Settings\\Schema', 'get' ) ) {
+			$shop = call_user_func( [ '\\Pay4All\\Form\\Admin\\Settings\\Schema', 'get' ], 'languages', [] );
 			if ( is_array( $shop ) && ! empty( $shop ) ) {
 				return array_values( array_map( 'strval', $shop ) );
 			}
@@ -85,9 +114,13 @@ final class Schema {
 	}
 
 	public static function primary_language() : string {
+		// Shop exposes its primary via primary_language_code() (the first
+		// entry of the `languages` list). Prefer it when present so the
+		// E-mails pill row highlights the same primary the shop already
+		// uses everywhere else.
 		if ( class_exists( '\\Pay4All\\Form\\Admin\\Settings\\Schema' )
-			&& method_exists( '\\Pay4All\\Form\\Admin\\Settings\\Schema', 'primary_language' ) ) {
-			$shop = (string) call_user_func( [ '\\Pay4All\\Form\\Admin\\Settings\\Schema', 'primary_language' ] );
+			&& method_exists( '\\Pay4All\\Form\\Admin\\Settings\\Schema', 'primary_language_code' ) ) {
+			$shop = (string) call_user_func( [ '\\Pay4All\\Form\\Admin\\Settings\\Schema', 'primary_language_code' ] );
 			if ( $shop !== '' ) { return $shop; }
 		}
 		$own = (string) self::get( 'primary_language', 'fr' );

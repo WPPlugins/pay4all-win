@@ -129,7 +129,43 @@
 		}
 	});
 
-	// ---- Delete row (custom only ; locked rows have no delete btn) ---
+	// Recompute which preset options in the picker should be hidden : any
+	// preset whose pinned key (address / pay4allshop_npa / city / country
+	// / question) is already sitting somewhere in the list. Called on load,
+	// after « Add », and after a delete so the merchant never picks a
+	// duplicate that would fall back to a random cf_XXXX key.
+	function refreshPresetPicker() {
+		var picker = document.getElementById('pay4all-win-fields-newtype');
+		var list   = document.getElementById('pay4all-win-fields-list');
+		if (!picker || !list) { return; }
+		var present = {};
+		Array.prototype.forEach.call(
+			list.querySelectorAll('.p4all-win-fields__panel input[type="hidden"][name$="[key]"]'),
+			function (input) { present[input.value] = true; }
+		);
+		var visibleCount = 0;
+		Array.prototype.forEach.call(
+			picker.querySelectorAll('option[data-preset-key]'),
+			function (opt) {
+				var k = opt.getAttribute('data-preset-key');
+				var already = !!present[k];
+				opt.hidden   = already;
+				opt.disabled = already;
+				if (!already) { visibleCount++; }
+			}
+		);
+		// Fold the whole « Contact-details field types » heading when every
+		// preset has been re-added - the empty heading looks weird otherwise.
+		var group = document.getElementById('pay4all-win-fields-newtype-presets');
+		if (group) {
+			group.hidden   = (visibleCount === 0);
+			group.disabled = (visibleCount === 0);
+		}
+	}
+	refreshPresetPicker();
+
+	// ---- Delete row (custom + optional-default only ; strict-core rows
+	// have no delete btn because their template branch skipped it) -------
 	document.addEventListener('click', function (e) {
 		var del = e.target.closest('.p4all-win-fields__delete');
 		if (!del) { return; }
@@ -137,19 +173,22 @@
 		var row = del.closest('.p4all-win-fields__row');
 		if (row && row.parentNode && ! row.classList.contains('is-locked')) {
 			row.parentNode.removeChild(row);
+			refreshPresetPicker();
 		}
 	});
 
 	// ---- Add a new field ---------------------------------------------
-	// The bottom Type dropdown seeds the initial type of the clone. Empty
-	// value blocks the click so the merchant is forced to pick one.
+	// The picker offers two kinds of entries : standard field types
+	// (« text », « select »...) and preset entries (« preset:address »...)
+	// that re-add a pay4all-shop-compatible field with its pinned key +
+	// type + default labels.
 	document.addEventListener('click', function (e) {
 		var btn = e.target.closest('#pay4all-win-fields-add');
 		if (!btn) { return; }
 		e.preventDefault();
 		var picker = document.getElementById('pay4all-win-fields-newtype');
-		var type   = picker ? picker.value : '';
-		if (!type) {
+		var value  = picker ? picker.value : '';
+		if (!value) {
 			if (picker) { picker.focus(); }
 			return;
 		}
@@ -165,9 +204,19 @@
 		var next = rows.length;
 		while (used[String(next)]) { next++; }
 
-		// Replace the __TYPE_LABEL__ placeholder with the human name from
-		// the picker so the compact row is coherent from the get-go.
-		var typeLabel = picker.options[picker.selectedIndex].textContent.trim();
+		var pickedOpt = picker.options[picker.selectedIndex];
+		var isPreset  = value.indexOf('preset:') === 0;
+		var presetKey    = isPreset ? pickedOpt.getAttribute('data-preset-key')    : '';
+		var presetType   = isPreset ? pickedOpt.getAttribute('data-preset-type')   : '';
+		var presetLabels = {};
+		if (isPreset) {
+			try {
+				presetLabels = JSON.parse(pickedOpt.getAttribute('data-preset-labels') || '{}');
+			} catch (err) { presetLabels = {}; }
+		}
+		var effectiveType = isPreset ? (presetType || 'text') : value;
+		var typeLabel     = pickedOpt.textContent.trim();
+
 		var html = tpl.innerHTML
 			.replace(/__i__/g, String(next))
 			.replace(/__TYPE_LABEL__/g, typeLabel);
@@ -178,22 +227,74 @@
 		if (!row) { return; }
 		list.appendChild(row);
 
-		// Pre-select the picked type in the panel dropdown + toggle options.
+		// Pre-fill the hidden key. For presets, this is the pinned key
+		// (« address » / « pay4allshop_npa » ...) so pay4all-shop customer
+		// sync works. For standard types, leave it empty and the server
+		// will mint a cf_XXXX key at save time.
+		var keyInput = row.querySelector('input[type="hidden"][name$="[key]"]');
+		if (keyInput) {
+			keyInput.value = isPreset ? presetKey : '';
+		}
+
+		// Pre-select the resolved type in the panel dropdown + toggle
+		// Options visibility (select / radio only).
 		var sel = row.querySelector('.p4all-win-fields__type-select');
 		if (sel) {
-			sel.value = type;
+			sel.value = effectiveType;
+			// Presets pin their type - lock the dropdown so the merchant
+			// can't swap « Address » to « Number » and break the sync.
+			if (isPreset) {
+				sel.disabled = true;
+				sel.setAttribute('title', 'Le type est verrouillé pour les champs Pay4All Shop.');
+			}
 			var opts = row.querySelector('.p4all-win-fields__options');
 			if (opts) {
-				opts.style.display = (type === 'select' || type === 'radio') ? '' : 'none';
+				opts.style.display = (effectiveType === 'select' || effectiveType === 'radio') ? '' : 'none';
 			}
 		}
+
+		// Presets seed per-language label inputs so the merchant sees
+		// « Adresse / Adresse / Indirizzo / Address » ready to save.
+		if (isPreset && presetLabels) {
+			Array.prototype.forEach.call(
+				row.querySelectorAll('.p4all-win-fields__label-input'),
+				function (wrapEl) {
+					var lang = wrapEl.getAttribute('data-lang');
+					var input = wrapEl.querySelector('input, textarea');
+					if (input && lang && presetLabels[lang]) {
+						input.value = presetLabels[lang];
+					}
+				}
+			);
+			// Update the compact-row preview title.
+			var preview = row.querySelector('.p4all-win-fields__label-preview');
+			if (preview) {
+				preview.setAttribute('data-labels', JSON.stringify(presetLabels));
+				var primary = document.querySelector('.p4all-win-fields');
+				var lang    = primary ? (primary.getAttribute('data-primary-language') || 'fr') : 'fr';
+				if (presetLabels[lang]) { preview.textContent = presetLabels[lang]; }
+			}
+			// Presets ship as required by default.
+			var req = row.querySelector('input[type="checkbox"][name$="[required]"]');
+			if (req) { req.checked = true; }
+			var badges = row.querySelector('.p4all-win-fields__badges');
+			if (badges && !badges.querySelector('.p4all-win-badge--required')) {
+				var pill = document.createElement('span');
+				pill.className = 'p4all-win-badge p4all-win-badge--required';
+				pill.textContent = 'Required';
+				badges.insertBefore(pill, badges.firstChild);
+			}
+		}
+
 		// Open the Edit panel right away so the merchant can name the field.
 		var panel = row.querySelector('.p4all-win-fields__panel');
 		if (panel) { panel.hidden = false; }
 
 		// Restore the picker to « -- Type -- » so a second click doesn't
-		// silently re-add the same type.
+		// silently re-add the same option, and refresh the presets so a
+		// just-added preset falls out of the choice list.
 		picker.value = '';
+		refreshPresetPicker();
 	});
 
 	// ---- Drag-and-drop reordering (jQuery UI sortable) ---------------

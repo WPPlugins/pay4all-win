@@ -76,8 +76,15 @@ $p4all_win_widths = [ 25, 50, 75, 100 ];
 					<button type="button" class="button p4all-win-fields__toggle">
 						<?php esc_html_e( 'Edit', 'pay4all-win' ); ?>
 					</button>
-					<?php if ( ! $p4all_win_locked ) : ?>
-						<button type="button" class="button p4all-win-fields__delete" aria-label="<?php esc_attr_e( 'Delete this field', 'pay4all-win' ); ?>">×</button>
+					<?php if ( $p4all_win_locked ) : ?>
+						<button type="button" class="button p4all-win-fields__delete is-disabled"
+						        disabled
+						        aria-disabled="true"
+						        title="<?php esc_attr_e( 'This field cannot be deleted', 'pay4all-win' ); ?>"
+						        aria-label="<?php esc_attr_e( 'This field cannot be deleted', 'pay4all-win' ); ?>">×</button>
+					<?php else : ?>
+						<button type="button" class="button p4all-win-fields__delete"
+						        aria-label="<?php esc_attr_e( 'Delete this field', 'pay4all-win' ); ?>">×</button>
 					<?php endif; ?>
 				</div>
 
@@ -165,14 +172,59 @@ $p4all_win_widths = [ 25, 50, 75, 100 ];
 		<?php endforeach; ?>
 	</div>
 
+	<?php
+		// Which pinned optional-default fields are already present so we
+		// hide their preset entry from the picker (avoids the merchant
+		// re-adding a duplicate « Address » that would land on cf_XXXX).
+		$p4all_win_present_keys = [];
+		foreach ( $fields as $p4all_win_row_check ) {
+			if ( isset( $p4all_win_row_check['key'] ) ) {
+				$p4all_win_present_keys[ (string) $p4all_win_row_check['key'] ] = true;
+			}
+		}
+		$p4all_win_preset_options = \Pay4All\Win\Admin\Contests\FieldBuilder::preset_options();
+		$p4all_win_preset_types   = \Pay4All\Win\Admin\Contests\FieldBuilder::core_types();
+
+		// Compute which presets are still addable ; when the list is empty
+		// (all pinned fields already sit in the contest) we skip rendering
+		// the entire <optgroup> so the picker doesn't show an empty
+		// « Contact-details field types » heading with no options under it.
+		$p4all_win_available_presets = [];
+		foreach ( $p4all_win_preset_options as $p4all_win_pkey => $p4all_win_plabel ) {
+			if ( ! isset( $p4all_win_present_keys[ $p4all_win_pkey ] ) ) {
+				$p4all_win_available_presets[ $p4all_win_pkey ] = $p4all_win_plabel;
+			}
+		}
+	?>
 	<div class="p4all-win-fields__add">
 		<select id="pay4all-win-fields-newtype">
 			<option value=""><?php esc_html_e( '-- Type --', 'pay4all-win' ); ?></option>
-			<?php foreach ( $field_types as $p4all_win_tkey => $p4all_win_tlabel ) : ?>
-				<option value="<?php echo esc_attr( $p4all_win_tkey ); ?>">
-					<?php echo esc_html( $p4all_win_tlabel ); ?>
-				</option>
-			<?php endforeach; ?>
+			<?php if ( ! empty( $p4all_win_available_presets ) ) : ?>
+				<optgroup id="pay4all-win-fields-newtype-presets" label="<?php esc_attr_e( 'Contact-details field types', 'pay4all-win' ); ?>">
+					<?php foreach ( $p4all_win_available_presets as $p4all_win_pkey => $p4all_win_plabel ) :
+						$p4all_win_preset_labels = [
+							'fr' => \Pay4All\Win\Admin\Contests\FieldBuilder::default_label( $p4all_win_pkey, 'fr' ),
+							'de' => \Pay4All\Win\Admin\Contests\FieldBuilder::default_label( $p4all_win_pkey, 'de' ),
+							'it' => \Pay4All\Win\Admin\Contests\FieldBuilder::default_label( $p4all_win_pkey, 'it' ),
+							'en' => \Pay4All\Win\Admin\Contests\FieldBuilder::default_label( $p4all_win_pkey, 'en' ),
+						];
+					?>
+						<option value="preset:<?php echo esc_attr( $p4all_win_pkey ); ?>"
+						        data-preset-key="<?php echo esc_attr( $p4all_win_pkey ); ?>"
+						        data-preset-type="<?php echo esc_attr( $p4all_win_preset_types[ $p4all_win_pkey ] ?? 'text' ); ?>"
+						        data-preset-labels="<?php echo esc_attr( wp_json_encode( $p4all_win_preset_labels ) ); ?>">
+							<?php echo esc_html( $p4all_win_plabel ); ?>
+						</option>
+					<?php endforeach; ?>
+				</optgroup>
+			<?php endif; ?>
+			<optgroup label="<?php esc_attr_e( 'Standard field types', 'pay4all-win' ); ?>">
+				<?php foreach ( $field_types as $p4all_win_tkey => $p4all_win_tlabel ) : ?>
+					<option value="<?php echo esc_attr( $p4all_win_tkey ); ?>">
+						<?php echo esc_html( $p4all_win_tlabel ); ?>
+					</option>
+				<?php endforeach; ?>
+			</optgroup>
 		</select>
 		<button type="button" class="button button-primary" id="pay4all-win-fields-add">
 			+ <?php esc_html_e( 'Add a field', 'pay4all-win' ); ?>

@@ -61,7 +61,7 @@ final class Csv {
 		$header = array_merge(
 			[
 				'id', 'created_at', 'winner_rank', 'lang',
-				'firstname', 'lastname', 'email',
+				'firstname', 'lastname', 'email', 'phone',
 				'address', 'npa', 'city', 'country',
 				'question', 'marketing_consent',
 			],
@@ -81,6 +81,7 @@ final class Csv {
 				(string) ( $row['firstname']         ?? '' ),
 				(string) ( $row['lastname']          ?? '' ),
 				(string) ( $row['email']             ?? '' ),
+				(string) ( $row['phone']             ?? '' ),
 				(string) ( $row['address']           ?? '' ),
 				(string) ( $row['npa']               ?? '' ),
 				(string) ( $row['city']              ?? '' ),

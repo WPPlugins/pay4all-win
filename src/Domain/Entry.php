@@ -34,6 +34,7 @@ final class Entry {
 			'firstname'          => (string) ( $data['firstname']          ?? '' ),
 			'lastname'           => (string) ( $data['lastname']           ?? '' ),
 			'email'              => (string) ( $data['email']              ?? '' ),
+			'phone'              => (string) ( $data['phone']              ?? '' ),
 			'address'            => (string) ( $data['address']            ?? '' ),
 			'npa'                => (string) ( $data['npa']                ?? '' ),
 			'city'               => (string) ( $data['city']               ?? '' ),
@@ -46,7 +47,7 @@ final class Entry {
 			'source_ip'          => (string) ( $data['source_ip']          ?? '' ),
 			'user_agent'         => (string) ( $data['user_agent']         ?? '' ),
 		];
-		$formats = [ '%d','%s','%s','%s','%s','%s','%s','%s','%s','%s','%d','%s','%s','%s','%s' ];
+		$formats = [ '%d','%s','%s','%s','%s','%s','%s','%s','%s','%s','%s','%d','%s','%s','%s','%s' ];
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- write path, no cache expected. Table name built from $wpdb->prefix + literal suffix.
 		$ok = $wpdb->insert( $wpdb->prefix . 'p4all_contest_entries', $row, $formats );
@@ -66,6 +67,36 @@ final class Entry {
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- table name from $wpdb->prefix + literal suffix ; column values bound via prepare().
 		$found = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE contest_id = %d AND email = %s", $contest_id, $email ) );
 		return $found > 0;
+	}
+
+	/**
+	 * IDs only, one column returned. Used by the results-broadcast
+	 * enqueue path so we can seed the queue with 10k+ entries without
+	 * pulling every column into memory.
+	 *
+	 * @return int[]
+	 */
+	public static function ids_for_contest( int $contest_id ) : array {
+		global $wpdb;
+		$table = $wpdb->prefix . 'p4all_contest_entries';
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- table name from $wpdb->prefix + literal suffix ; column values bound via prepare().
+		$rows = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$table} WHERE contest_id = %d ORDER BY id ASC", $contest_id ) );
+		return is_array( $rows ) ? array_map( 'intval', $rows ) : [];
+	}
+
+	/**
+	 * Fetches a single entry row by primary key. Used by the results-
+	 * broadcast cron worker so we only load the entries we're about to
+	 * mail (batch-sized reads instead of a full 10k dump per tick).
+	 *
+	 * @return array<string,mixed>|null
+	 */
+	public static function find_by_id( int $entry_id ) : ?array {
+		global $wpdb;
+		$table = $wpdb->prefix . 'p4all_contest_entries';
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- table name from $wpdb->prefix + literal suffix ; column values bound via prepare().
+		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE id = %d LIMIT 1", $entry_id ), ARRAY_A );
+		return is_array( $row ) ? $row : null;
 	}
 
 	/** @return array<int,array<string,mixed>> */

@@ -90,10 +90,48 @@ $p4all_win_flag = isset( $_GET['draw'] ) ? sanitize_key( wp_unslash( (string) $_
 					</label>
 				</p>
 
+				<?php
+					// Confirmation strings passed as data-attributes so the
+					// JS below can compose a message that reflects which
+					// checkboxes are actually ticked at click time. The
+					// « send to all » branch spells out the cron behaviour
+					// so the merchant knows the batch may take hours.
+					$p4all_win_confirm_intro = __( 'Draw the winners now?', 'pay4all-win' );
+					$p4all_win_confirm_line_winners = __( '- A "You won" e-mail will be sent to each drawn winner.', 'pay4all-win' );
+					/* translators: 1: total participant count enqueued for the broadcast. */
+					$p4all_win_confirm_line_all = sprintf(
+						/* translators: 1: total participant count enqueued for the broadcast. */
+						__( '- A "Contest results" e-mail will be enqueued for every participant (%1$d recipient(s), sent in batches by the cron - may take hours to drain).', 'pay4all-win' ),
+						(int) $total
+					);
+					$p4all_win_confirm_line_none = __( 'No e-mail will be sent (both notification options are unchecked).', 'pay4all-win' );
+				?>
 				<button type="submit" class="button button-primary"
-				        onclick="return confirm(<?php echo wp_json_encode( __( 'Draw the winners now?', 'pay4all-win' ) ); ?>);">
+				        data-p4all-win-draw-confirm="1"
+				        data-msg-intro="<?php echo esc_attr( $p4all_win_confirm_intro ); ?>"
+				        data-msg-winners="<?php echo esc_attr( $p4all_win_confirm_line_winners ); ?>"
+				        data-msg-all="<?php echo esc_attr( $p4all_win_confirm_line_all ); ?>"
+				        data-msg-none="<?php echo esc_attr( $p4all_win_confirm_line_none ); ?>">
 					<?php esc_html_e( 'Draw now', 'pay4all-win' ); ?>
 				</button>
+				<script>
+				(function () {
+					var btn = document.currentScript.previousElementSibling;
+					if (!btn) { return; }
+					btn.addEventListener('click', function (e) {
+						var form = btn.closest('form');
+						if (!form) { return; }
+						var w = form.querySelector('input[name="notify_winners"]');
+						var a = form.querySelector('input[name="notify_all"]');
+						var lines = [ btn.getAttribute('data-msg-intro') ];
+						var any = false;
+						if (w && w.checked) { lines.push('', btn.getAttribute('data-msg-winners')); any = true; }
+						if (a && a.checked) { lines.push('', btn.getAttribute('data-msg-all'));     any = true; }
+						if (!any)           { lines.push('', btn.getAttribute('data-msg-none')); }
+						if (!confirm(lines.join('\n'))) { e.preventDefault(); }
+					});
+				})();
+				</script>
 			<?php else : ?>
 				<input type="hidden" name="draw_action" value="reset">
 				<p class="description">
