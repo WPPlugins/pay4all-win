@@ -1,0 +1,400 @@
+/* Pay4All WIN - admin styles */
+
+.p4all-win-metric {
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 6px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.p4all-win-metric .label {
+    color: #646970;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.p4all-win-metric .value {
+    font-size: 26px;
+    font-weight: 600;
+    color: #1d2327;
+    margin-top: 4px;
+}
+
+/* ---------- Language tabs (Translations metabox) ------------------- */
+
+.p4all-win-lang-tabs__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid #dcdcde;
+}
+
+.p4all-win-lang-tabs__nav li { margin: 0; }
+
+.p4all-win-lang-tabs__btn {
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom: none;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #50575e;
+    border-radius: 4px 4px 0 0;
+    margin-bottom: -1px;
+}
+
+.p4all-win-lang-tabs__btn:hover { color: #1d2327; }
+
+.p4all-win-lang-tabs__btn.is-active {
+    background: #fff;
+    border-color: #dcdcde;
+    color: #1d2327;
+}
+
+.p4all-win-lang-tabs__pane {
+    display: none;
+    padding: 4px 0;
+}
+
+.p4all-win-lang-tabs__pane.is-active {
+    display: block;
+}
+
+/* ---------- Unified field builder (Fields metabox) -----------------
+ * Layout matches Pay4All Shop's form builder :
+ *   - single language bar at the top drives what's shown in the compact rows
+ *   - compact one-line rows :  ≡  Label · Type · key   [Required] [Width %] [Edit] [×]
+ *   - click Edit to expand an inline panel with per-language inputs + type + width + options
+ *   - drag-and-drop reorder via jQuery UI sortable
+ */
+
+.p4all-win-fields__lang-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: #f0f2f5;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+.p4all-win-fields__lang-label {
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.p4all-win-fields__lang-btns {
+    display: inline-flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.p4all-win-fields__lang-btn {
+    background: #fff;
+    border: 1px solid #c9ccd1;
+    border-radius: 4px;
+    padding: 6px 14px;
+    cursor: pointer;
+    color: #2271b1;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.p4all-win-fields__lang-btn em {
+    color: #646970;
+    font-style: normal;
+    font-weight: normal;
+    margin-left: 4px;
+}
+
+.p4all-win-fields__lang-btn.is-active {
+    background: #2271b1;
+    border-color: #2271b1;
+    color: #fff;
+}
+
+.p4all-win-fields__lang-btn.is-active em { color: #dfe9f3; }
+
+.p4all-win-fields__list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 12px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    padding: 8px;
+}
+
+.p4all-win-fields__row {
+    display: grid;
+    grid-template-columns: 32px 1fr auto auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #f0f0f1;
+    background: #fff;
+}
+
+.p4all-win-fields__row:last-child { border-bottom: none; }
+
+.p4all-win-fields__row.is-locked { background: #fafafa; }
+
+.p4all-win-fields__handle {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8c8f94;
+    cursor: move;
+    user-select: none;
+}
+
+.p4all-win-fields__summary {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+}
+
+.p4all-win-fields__title {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.p4all-win-fields__label-preview {
+    color: #1d2327;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.p4all-win-fields__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #646970;
+    font-size: 12px;
+}
+
+.p4all-win-fields__meta .p4all-win-fields__key {
+    background: none;
+    padding: 0;
+    font-size: 12px;
+    color: #646970;
+}
+
+.p4all-win-fields__badges {
+    grid-column: 3;
+    grid-row: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.p4all-win-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.p4all-win-badge--required {
+    background: #d63638;
+    color: #fff;
+}
+
+.p4all-win-badge--width {
+    background: #eef1f5;
+    color: #444;
+}
+
+.p4all-win-fields__actions {
+    grid-column: 4;
+    grid-row: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.p4all-win-fields__actions .button {
+    line-height: 1.6;
+}
+
+.p4all-win-fields__delete {
+    color: #d63638;
+    border-color: #d63638 !important;
+    min-width: 32px;
+    padding: 0 8px !important;
+    text-align: center;
+}
+
+.p4all-win-fields__delete:hover { background: #fbeaea !important; }
+
+.p4all-win-fields__panel {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    padding: 12px 14px;
+    margin-top: 6px;
+    background: #f6f7f7;
+    border: 1px solid #e0e2e6;
+    border-radius: 4px;
+}
+
+.p4all-win-fields__panel[hidden] { display: none; }
+
+.p4all-win-fields__panel-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    align-items: flex-end;
+    margin-bottom: 12px;
+}
+
+.p4all-win-fields__panel-row > label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 140px;
+}
+
+.p4all-win-fields__panel-row > label > span {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: #646970;
+    font-weight: 600;
+}
+
+.p4all-win-fields__req-label {
+    flex-direction: row !important;
+    align-items: center;
+}
+
+.p4all-win-fields__req-label > span {
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    font-weight: normal !important;
+    color: #1d2327 !important;
+    font-size: 13px !important;
+}
+
+.p4all-win-fields__panel-labels {
+    margin-bottom: 12px;
+}
+
+.p4all-win-fields__label-input {
+    margin-bottom: 8px;
+}
+
+.p4all-win-fields__label-input[hidden] { display: none; }
+
+.p4all-win-fields__label-input label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.p4all-win-fields__label-input label > span {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: #646970;
+    font-weight: 600;
+}
+
+.p4all-win-fields__label-field {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.p4all-win-fields__options label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.p4all-win-fields__options label > span {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: #646970;
+    font-weight: 600;
+}
+
+.p4all-win-fields__options textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.p4all-win-fields__placeholder {
+    background: #fff8dc;
+    border: 2px dashed #cba135;
+    border-radius: 4px;
+    height: 48px;
+    margin: 4px 0;
+}
+
+.p4all-win-fields__add {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.p4all-win-fields__add select {
+    min-width: 160px;
+}
+
+@media (max-width: 782px) {
+    .p4all-win-fields__row {
+        grid-template-columns: 32px 1fr;
+    }
+    .p4all-win-fields__badges,
+    .p4all-win-fields__actions {
+        grid-column: 2;
+        grid-row: auto;
+        margin-top: 6px;
+    }
+    .p4all-win-fields__panel {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ---------- Shortcode copy inputs ---------------------------------- */
+
+.p4all-win-copy {
+    cursor: pointer;
+}
+
+.p4all-win-copy:hover {
+    background: #f6f7f7;
+}
+
+/* ---------- Help page cards --------------------------------------- */
+
+.p4all-win-help .p4all-win-card {
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 6px;
+    padding: 18px;
+    margin-top: 14px;
+    max-width: 780px;
+}
+
+.p4all-win-help .p4all-win-card__title {
+    margin-top: 0;
+}
+
