@@ -9,12 +9,21 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 /** @var string $status */
 /** @var bool   $drawn */
 /** @var int    $entries_count */
+/** @var string $reentry_frequency */
 
 $p4all_win_status_labels = [
 	'draft'     => __( 'Draft (missing dates)', 'pay4all-win' ),
 	'scheduled' => __( 'Scheduled', 'pay4all-win' ),
 	'active'    => __( 'Active', 'pay4all-win' ),
 	'ended'     => __( 'Ended', 'pay4all-win' ),
+];
+
+$p4all_win_reentry_labels = [
+	'never' => __( 'Never (one entry per e-mail)', 'pay4all-win' ),
+	'day'   => __( 'Once per day', 'pay4all-win' ),
+	'week'  => __( 'Once per week', 'pay4all-win' ),
+	'month' => __( 'Once per month', 'pay4all-win' ),
+	'year'  => __( 'Once per year', 'pay4all-win' ),
 ];
 ?>
 <table class="form-table" role="presentation">
@@ -85,6 +94,23 @@ $p4all_win_status_labels = [
 			       style="width:120px;">
 			<p class="description">
 				<?php esc_html_e( 'Cap on the number of entries. Set to 0 for unlimited. Once reached, the form shows a "Contest full" message.', 'pay4all-win' ); ?>
+			</p>
+		</td>
+	</tr>
+	<tr>
+		<th scope="row">
+			<label for="p4all_win_reentry_frequency"><?php esc_html_e( 'Re-entry frequency', 'pay4all-win' ); ?></label>
+		</th>
+		<td>
+			<select id="p4all_win_reentry_frequency" name="p4all_win_reentry_frequency">
+				<?php foreach ( $p4all_win_reentry_labels as $p4all_win_freq_val => $p4all_win_freq_label ) : ?>
+					<option value="<?php echo esc_attr( $p4all_win_freq_val ); ?>" <?php selected( $reentry_frequency, $p4all_win_freq_val ); ?>>
+						<?php echo esc_html( $p4all_win_freq_label ); ?>
+					</option>
+				<?php endforeach; ?>
+			</select>
+			<p class="description">
+				<?php esc_html_e( 'How often the same e-mail address may enter this contest. « Never » keeps the historical one-entry-per-e-mail rule.', 'pay4all-win' ); ?>
 			</p>
 		</td>
 	</tr>

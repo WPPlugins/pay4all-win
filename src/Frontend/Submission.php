@@ -159,11 +159,32 @@ final class Submission {
 			], 400 );
 		}
 
-		// Duplicate guard (soft, friendlier error than a DB unique violation).
-		if ( Entry::email_exists_for_contest( $contest_id, $email ) ) {
-			wp_send_json_error( [
-				'message' => __( 'You have already entered this contest with this e-mail address.', 'pay4all-win' ),
-			], 409 );
+		// Re-entry frequency guard. « never » (default) blocks any duplicate
+		// e-mail. Otherwise, we allow a fresh entry once the configured gap
+		// (day / week / month / year) has elapsed since the last one.
+		$last_at = Entry::last_created_at_for_contest_email( $contest_id, $email );
+		if ( $last_at !== '' ) {
+			$min_gap = Contest::reentry_min_seconds( $contest_id );
+			if ( $min_gap === 0 ) {
+				wp_send_json_error( [
+					'message' => __( 'You have already entered this contest with this e-mail address.', 'pay4all-win' ),
+				], 409 );
+			}
+			$last_ts = strtotime( $last_at . ' UTC' );
+			if ( $last_ts && ( time() - $last_ts ) < $min_gap ) {
+				$freq_labels = [
+					'day'   => __( 'once per day', 'pay4all-win' ),
+					'week'  => __( 'once per week', 'pay4all-win' ),
+					'month' => __( 'once per month', 'pay4all-win' ),
+					'year'  => __( 'once per year', 'pay4all-win' ),
+				];
+				$freq  = Contest::reentry_frequency( $contest_id );
+				$label = $freq_labels[ $freq ] ?? '';
+				wp_send_json_error( [
+					/* translators: %s = re-entry frequency, e.g. "once per week". */
+					'message' => sprintf( __( 'You have already entered this contest recently. Entries are limited to %s per e-mail address.', 'pay4all-win' ), $label ),
+				], 409 );
+			}
 		}
 
 		// Insert.

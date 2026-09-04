@@ -4,7 +4,7 @@ Tags: contest, giveaway, sweepstake, form, multilingual
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,6 +65,11 @@ The complete, non-minified source of this plugin is bundled inside the ZIP itsel
 The QR code encoder at `src/Lib/QrEncoder.php` is an original, from-scratch implementation of ISO/IEC 18004 (byte mode, EC level L, versions 1-9) written under this plugin's own GPL v2 license. No third-party QR library is bundled.
 
 == Changelog ==
+
+= 1.1.1 =
+* Page Participations : une colonne par champ du concours, libellé dans la langue de l'admin.
+* Tirage au sort : filtre par période (aujourd'hui, hier, ce mois, mois dernier ou plage personnalisée).
+* Concours : nouvelle option « Fréquence de re-participation » (jamais, jour, semaine, mois, année).
 
 = 1.1.0 =
 * Onglet E-mails dans les réglages : test d'envoi + éditeur d'objet et corps HTML par langue avec valeurs par défaut préremplies.

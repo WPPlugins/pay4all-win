@@ -1013,3 +1013,87 @@ msgstr "- Eine „Gewinnspiel-Ergebnisse\"-E-Mail wird für jeden Teilnehmer in 
 #: templates/admin/entries.php
 msgid "No e-mail will be sent (both notification options are unchecked)."
 msgstr "Es wird keine E-Mail gesendet (beide Benachrichtigungsoptionen sind nicht aktiviert)."
+
+#: templates/admin/contest-edit-general.php
+msgid "Re-entry frequency"
+msgstr "Wiederteilnahme-Häufigkeit"
+
+#: templates/admin/contest-edit-general.php
+msgid "How often the same e-mail address may enter this contest. « Never » keeps the historical one-entry-per-e-mail rule."
+msgstr "Wie oft dieselbe E-Mail-Adresse an diesem Gewinnspiel teilnehmen darf. « Nie » behält die bisherige Regel « eine Teilnahme pro E-Mail » bei."
+
+#: templates/admin/contest-edit-general.php
+msgid "Never (one entry per e-mail)"
+msgstr "Nie (nur eine Teilnahme pro E-Mail)"
+
+#: templates/admin/contest-edit-general.php
+msgid "Once per day"
+msgstr "Einmal pro Tag"
+
+#: templates/admin/contest-edit-general.php
+msgid "Once per week"
+msgstr "Einmal pro Woche"
+
+#: templates/admin/contest-edit-general.php
+msgid "Once per month"
+msgstr "Einmal pro Monat"
+
+#: templates/admin/contest-edit-general.php
+msgid "Once per year"
+msgstr "Einmal pro Jahr"
+
+#: templates/admin/entries.php
+msgid "Draw from participants who entered"
+msgstr "Auslosen unter den Teilnehmenden, die teilgenommen haben"
+
+#: templates/admin/entries.php
+msgid "All entries (no date filter)"
+msgstr "Alle Teilnahmen (kein Datumsfilter)"
+
+#: templates/admin/entries.php
+msgid "Today"
+msgstr "Heute"
+
+#: templates/admin/entries.php
+msgid "Yesterday"
+msgstr "Gestern"
+
+#: templates/admin/entries.php
+msgid "This month"
+msgstr "Diesen Monat"
+
+#: templates/admin/entries.php
+msgid "Last month"
+msgstr "Letzter Monat"
+
+#: templates/admin/entries.php
+msgid "Custom date range"
+msgstr "Benutzerdefinierter Datumsbereich"
+
+#: templates/admin/entries.php
+msgid "From"
+msgstr "Von"
+
+#: templates/admin/entries.php
+msgid "To"
+msgstr "Bis"
+
+#: src/Frontend/Submission.php
+msgid "once per day"
+msgstr "einmal pro Tag"
+
+#: src/Frontend/Submission.php
+msgid "once per week"
+msgstr "einmal pro Woche"
+
+#: src/Frontend/Submission.php
+msgid "once per month"
+msgstr "einmal pro Monat"
+
+#: src/Frontend/Submission.php
+msgid "once per year"
+msgstr "einmal pro Jahr"
+
+#: src/Frontend/Submission.php
+msgid "You have already entered this contest recently. Entries are limited to %s per e-mail address."
+msgstr "Sie haben kürzlich bereits an diesem Gewinnspiel teilgenommen. Teilnahmen sind auf %s pro E-Mail-Adresse begrenzt."

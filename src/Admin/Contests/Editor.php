@@ -55,14 +55,15 @@ final class Editor {
 	public static function render_general( \WP_Post $post ) : void {
 		wp_nonce_field( self::NONCE_ACTION, self::NONCE_FIELD );
 
-		$start_at       = (string) get_post_meta( $post->ID, Contest::META_START_AT, true );
-		$end_at         = (string) get_post_meta( $post->ID, Contest::META_END_AT, true );
-		$winners_count  = Contest::winners_count( $post->ID );
-		$max_entries    = Contest::max_entries( $post->ID );
-		$show_winners   = Contest::show_winners_publicly( $post->ID );
-		$status         = Contest::status( $post->ID );
-		$drawn          = Contest::drawn( $post->ID );
-		$entries_count  = Entry::count_for_contest( $post->ID );
+		$start_at          = (string) get_post_meta( $post->ID, Contest::META_START_AT, true );
+		$end_at            = (string) get_post_meta( $post->ID, Contest::META_END_AT, true );
+		$winners_count     = Contest::winners_count( $post->ID );
+		$max_entries       = Contest::max_entries( $post->ID );
+		$show_winners      = Contest::show_winners_publicly( $post->ID );
+		$status            = Contest::status( $post->ID );
+		$drawn             = Contest::drawn( $post->ID );
+		$entries_count     = Entry::count_for_contest( $post->ID );
+		$reentry_frequency = Contest::reentry_frequency( $post->ID );
 
 		include P4ALL_WIN_PATH . 'templates/admin/contest-edit-general.php';
 	}
@@ -133,12 +134,18 @@ final class Editor {
 		$max_entries   = isset( $_POST['p4all_win_max_entries'] )
 			? max( 0, (int) $_POST['p4all_win_max_entries'] ) : 0;
 		$show_winners  = ! empty( $_POST['p4all_win_show_winners'] );
+		$reentry_freq  = isset( $_POST['p4all_win_reentry_frequency'] )
+			? sanitize_key( wp_unslash( (string) $_POST['p4all_win_reentry_frequency'] ) ) : 'never';
+		if ( ! in_array( $reentry_freq, Contest::REENTRY_FREQUENCIES, true ) ) {
+			$reentry_freq = 'never';
+		}
 
 		update_post_meta( $post_id, Contest::META_START_AT,      $start_at );
 		update_post_meta( $post_id, Contest::META_END_AT,        $end_at );
 		update_post_meta( $post_id, Contest::META_WINNERS_COUNT, $winners_count );
 		update_post_meta( $post_id, Contest::META_MAX_ENTRIES,   $max_entries );
 		update_post_meta( $post_id, Contest::META_SHOW_WINNERS,  $show_winners ? '1' : '0' );
+		update_post_meta( $post_id, Contest::META_REENTRY_FREQ,  $reentry_freq );
 
 		// -- Translations (title + description only ; terms label now lives
 		//    inside the unified fields metabox). ----------------------------

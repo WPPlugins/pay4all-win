@@ -1013,3 +1013,87 @@ msgstr "- Un'e-mail « Risultati del concorso » sarà messa in coda per ogni pa
 #: templates/admin/entries.php
 msgid "No e-mail will be sent (both notification options are unchecked)."
 msgstr "Nessuna e-mail verrà inviata (entrambe le opzioni di notifica sono deselezionate)."
+
+#: templates/admin/contest-edit-general.php
+msgid "Re-entry frequency"
+msgstr "Frequenza di ripartecipazione"
+
+#: templates/admin/contest-edit-general.php
+msgid "How often the same e-mail address may enter this contest. « Never » keeps the historical one-entry-per-e-mail rule."
+msgstr "Con quale frequenza lo stesso indirizzo e-mail può partecipare a questo concorso. « Mai » mantiene la regola storica di una sola partecipazione per e-mail."
+
+#: templates/admin/contest-edit-general.php
+msgid "Never (one entry per e-mail)"
+msgstr "Mai (una sola partecipazione per e-mail)"
+
+#: templates/admin/contest-edit-general.php
+msgid "Once per day"
+msgstr "Una volta al giorno"
+
+#: templates/admin/contest-edit-general.php
+msgid "Once per week"
+msgstr "Una volta a settimana"
+
+#: templates/admin/contest-edit-general.php
+msgid "Once per month"
+msgstr "Una volta al mese"
+
+#: templates/admin/contest-edit-general.php
+msgid "Once per year"
+msgstr "Una volta all'anno"
+
+#: templates/admin/entries.php
+msgid "Draw from participants who entered"
+msgstr "Estrai tra i partecipanti iscritti"
+
+#: templates/admin/entries.php
+msgid "All entries (no date filter)"
+msgstr "Tutte le partecipazioni (nessun filtro data)"
+
+#: templates/admin/entries.php
+msgid "Today"
+msgstr "Oggi"
+
+#: templates/admin/entries.php
+msgid "Yesterday"
+msgstr "Ieri"
+
+#: templates/admin/entries.php
+msgid "This month"
+msgstr "Questo mese"
+
+#: templates/admin/entries.php
+msgid "Last month"
+msgstr "Mese scorso"
+
+#: templates/admin/entries.php
+msgid "Custom date range"
+msgstr "Intervallo di date personalizzato"
+
+#: templates/admin/entries.php
+msgid "From"
+msgstr "Dal"
+
+#: templates/admin/entries.php
+msgid "To"
+msgstr "Al"
+
+#: src/Frontend/Submission.php
+msgid "once per day"
+msgstr "una volta al giorno"
+
+#: src/Frontend/Submission.php
+msgid "once per week"
+msgstr "una volta a settimana"
+
+#: src/Frontend/Submission.php
+msgid "once per month"
+msgstr "una volta al mese"
+
+#: src/Frontend/Submission.php
+msgid "once per year"
+msgstr "una volta all'anno"
+
+#: src/Frontend/Submission.php
+msgid "You have already entered this contest recently. Entries are limited to %s per e-mail address."
+msgstr "Hai già partecipato di recente a questo concorso. Le partecipazioni sono limitate a %s per indirizzo e-mail."

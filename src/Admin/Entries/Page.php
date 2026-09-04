@@ -1,6 +1,7 @@
 <?php
 namespace Pay4All\Win\Admin\Entries;
 
+use Pay4All\Win\Admin\Settings\Schema;
 use Pay4All\Win\Domain\Contest;
 use Pay4All\Win\Domain\Entry;
 use Pay4All\Win\PostTypes;
@@ -92,7 +93,28 @@ final class Page {
 			admin_url( 'admin-post.php' )
 		);
 
+		// Field definitions + admin locale : the entries table renders one
+		// column per configured field (except « terms » which has no stored
+		// value), using the merchant-defined label in the current admin
+		// language (with graceful fallbacks).
+		$contest_fields = Contest::fields( $contest_id );
+		$admin_lang     = self::current_admin_lang();
+		$primary_lang   = Schema::primary_language();
+
 		include P4ALL_WIN_PATH . 'templates/admin/entries.php';
+	}
+
+	/**
+	 * Resolves a two-letter language code from the current admin locale
+	 * (e.g. « fr_FR » → « fr »). Falls back to Schema::primary_language()
+	 * when the locale is empty or the mapped code isn't in the contest's
+	 * label set.
+	 */
+	private static function current_admin_lang() : string {
+		$locale = function_exists( 'get_user_locale' ) ? get_user_locale() : get_locale();
+		$locale = (string) $locale;
+		$lang   = strtolower( substr( $locale, 0, 2 ) );
+		return $lang !== '' ? $lang : Schema::primary_language();
 	}
 
 	public static function handle_delete_entry() : void {

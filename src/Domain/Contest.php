@@ -33,6 +33,12 @@ final class Contest {
 	public const META_BUTTON_BG      = '_p4all_win_button_bg';
 	public const META_BUTTON_TEXT    = '_p4all_win_button_text';
 	public const META_QR_PAGE_BG     = '_p4all_win_qr_page_bg';
+	public const META_REENTRY_FREQ   = '_p4all_win_reentry_frequency';
+
+	/** Allowed values for META_REENTRY_FREQ - drives the min interval between
+	 *  two entries with the same e-mail on the same contest. « never » (default)
+	 *  keeps the historical « one entry per e-mail » behaviour. */
+	public const REENTRY_FREQUENCIES = [ 'never', 'day', 'week', 'month', 'year' ];
 
 	public static function meta_title_key( string $lang )  : string { return '_p4all_win_title_'  . sanitize_key( $lang ); }
 	public static function meta_desc_key( string $lang )   : string { return '_p4all_win_desc_'   . sanitize_key( $lang ); }
@@ -85,6 +91,30 @@ final class Contest {
 	/** Returns 0 when no cap is set (unlimited). */
 	public static function max_entries( int $id ) : int {
 		return max( 0, (int) get_post_meta( $id, self::META_MAX_ENTRIES, true ) );
+	}
+
+	/**
+	 * Returns one of REENTRY_FREQUENCIES ; defaults to « never » when the
+	 * meta is missing or invalid (unchanged historical behaviour = one entry
+	 * per e-mail per contest).
+	 */
+	public static function reentry_frequency( int $id ) : string {
+		$v = (string) get_post_meta( $id, self::META_REENTRY_FREQ, true );
+		return in_array( $v, self::REENTRY_FREQUENCIES, true ) ? $v : 'never';
+	}
+
+	/**
+	 * Minimum gap (in seconds) between two entries with the same e-mail.
+	 * Returns 0 for « never » (block every duplicate regardless of age).
+	 */
+	public static function reentry_min_seconds( int $id ) : int {
+		switch ( self::reentry_frequency( $id ) ) {
+			case 'day':   return DAY_IN_SECONDS;
+			case 'week':  return WEEK_IN_SECONDS;
+			case 'month': return 30 * DAY_IN_SECONDS;
+			case 'year':  return 365 * DAY_IN_SECONDS;
+			default:      return 0;
+		}
 	}
 
 	public static function show_winners_publicly( int $id ) : bool {

@@ -108,6 +108,39 @@ final class Entry {
 		return is_array( $rows ) ? $rows : [];
 	}
 
+	/**
+	 * IDs only, restricted to entries created within [$from, $to] (inclusive,
+	 * MySQL datetime format 'Y-m-d H:i:s'). Empty strings on either bound mean
+	 * « no lower / upper limit ». Used by the draw handler when the merchant
+	 * restricts the pool to a specific period.
+	 *
+	 * @return int[]
+	 */
+	public static function ids_for_contest_between( int $contest_id, string $from, string $to ) : array {
+		global $wpdb;
+		$table = $wpdb->prefix . 'p4all_contest_entries';
+		$where  = 'contest_id = %d';
+		$params = [ $contest_id ];
+		if ( $from !== '' ) { $where .= ' AND created_at >= %s'; $params[] = $from; }
+		if ( $to   !== '' ) { $where .= ' AND created_at <= %s'; $params[] = $to;   }
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- table + where built from $wpdb->prefix + literal suffix ; values bound via prepare().
+		$rows = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$table} WHERE {$where} ORDER BY id ASC", $params ) );
+		return is_array( $rows ) ? array_map( 'intval', $rows ) : [];
+	}
+
+	/**
+	 * Returns the datetime of the most recent entry with this e-mail on this
+	 * contest, or an empty string when the e-mail never entered. Used by the
+	 * frequency guard in Submission::handle().
+	 */
+	public static function last_created_at_for_contest_email( int $contest_id, string $email ) : string {
+		global $wpdb;
+		$table = $wpdb->prefix . 'p4all_contest_entries';
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- table name from $wpdb->prefix + literal suffix ; column values bound via prepare().
+		$val = $wpdb->get_var( $wpdb->prepare( "SELECT created_at FROM {$table} WHERE contest_id = %d AND email = %s ORDER BY created_at DESC LIMIT 1", $contest_id, $email ) );
+		return is_string( $val ) ? $val : '';
+	}
+
 	/** @return array<int,array<string,mixed>> Winners ordered by winner_rank ASC. */
 	public static function winners_for_contest( int $contest_id ) : array {
 		global $wpdb;

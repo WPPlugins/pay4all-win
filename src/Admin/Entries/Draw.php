@@ -46,18 +46,24 @@ final class Draw {
 			self::redirect( $contest_id, 'reset' );
 		}
 
-		// Draw : pick N random entry ids among all rows.
+		// Period filter : merchant can restrict the pool to yesterday / today /
+		// this month / last month / custom range. « all » = no filter.
+		$period   = isset( $_POST['period'] ) ? sanitize_key( wp_unslash( (string) $_POST['period'] ) ) : 'all';
+		$from_raw = isset( $_POST['period_from'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['period_from'] ) ) : '';
+		$to_raw   = isset( $_POST['period_to'] )   ? sanitize_text_field( wp_unslash( (string) $_POST['period_to'] ) )   : '';
+		[ $range_from, $range_to ] = self::resolve_period( $period, $from_raw, $to_raw );
+
+		// Draw : pick N random entry ids among the filtered pool.
 		$winners_count = Contest::winners_count( $contest_id );
-		$entries       = Entry::list_for_contest( $contest_id, 10000, 0 );
-		if ( empty( $entries ) ) {
+		$ids           = Entry::ids_for_contest_between( $contest_id, $range_from, $range_to );
+		if ( empty( $ids ) ) {
 			self::redirect( $contest_id, 'empty' );
 		}
 
-		if ( count( $entries ) < $winners_count ) {
+		if ( count( $ids ) < $winners_count ) {
 			self::redirect( $contest_id, 'not_enough' );
 		}
 
-		$ids = array_map( static function ( $r ) { return (int) $r['id']; }, $entries );
 		self::secure_shuffle( $ids );
 		$winner_ids = array_slice( $ids, 0, $winners_count );
 
@@ -81,13 +87,13 @@ final class Draw {
 			}
 
 			if ( $notify_all ) {
-				// All entries (winners + non-winners) get the broadcast so
-				// everyone learns who won at the same time. Enqueued into
+				// Broadcast the results to everyone in the SAME pool that
+				// was drawn from (i.e. same period filter). Enqueued into
 				// the cron-backed spooler (see ResultsBroadcastQueue) so a
 				// 10 000-entry contest doesn't time out the request AND
 				// stays under the SMTP throttle configured in
 				// Settings > E-mails > Sending.
-				$entry_ids = Entry::ids_for_contest( $contest_id );
+				$entry_ids = Entry::ids_for_contest_between( $contest_id, $range_from, $range_to );
 				ResultsBroadcastQueue::enqueue( $contest_id, $entry_ids, $winners );
 			}
 		}
@@ -115,6 +121,62 @@ final class Draw {
 				$arr[ $i ] = $arr[ $j ];
 				$arr[ $j ] = $tmp;
 			}
+		}
+	}
+
+	/**
+	 * Turns a period selector (all / today / yesterday / this_month /
+	 * last_month / custom) into a [$from, $to] MySQL datetime tuple. Empty
+	 * strings on either bound mean « no lower / upper limit », which is
+	 * what Entry::ids_for_contest_between() treats as unrestricted.
+	 *
+	 * All boundaries are computed in the site timezone (current_time) then
+	 * converted to UTC to match how created_at is stored (DATETIME with
+	 * CURRENT_TIMESTAMP default, which MySQL persists in UTC on modern
+	 * WordPress hosts).
+	 *
+	 * @return array{0:string,1:string}
+	 */
+	private static function resolve_period( string $period, string $custom_from, string $custom_to ) : array {
+		$now      = current_time( 'timestamp' );
+		$day      = static function ( $ts ) { return gmdate( 'Y-m-d', (int) $ts ); };
+		$to_utc   = static function ( string $site_datetime ) : string {
+			if ( $site_datetime === '' ) { return ''; }
+			$ts = strtotime( $site_datetime . ' ' . wp_timezone_string() );
+			return $ts ? gmdate( 'Y-m-d H:i:s', $ts ) : '';
+		};
+
+		switch ( $period ) {
+			case 'today':
+				$today = current_time( 'Y-m-d' );
+				return [ $to_utc( $today . ' 00:00:00' ), $to_utc( $today . ' 23:59:59' ) ];
+
+			case 'yesterday':
+				$y = gmdate( 'Y-m-d', $now - DAY_IN_SECONDS );
+				return [ $to_utc( $y . ' 00:00:00' ), $to_utc( $y . ' 23:59:59' ) ];
+
+			case 'this_month':
+				$first = current_time( 'Y-m-01' );
+				$last  = date( 'Y-m-t', strtotime( $first ) ); // last day of month
+				return [ $to_utc( $first . ' 00:00:00' ), $to_utc( $last . ' 23:59:59' ) ];
+
+			case 'last_month':
+				$first_this = strtotime( current_time( 'Y-m-01' ) );
+				$last_prev  = date( 'Y-m-d', strtotime( '-1 day', $first_this ) );
+				$first_prev = date( 'Y-m-01', strtotime( $last_prev ) );
+				return [ $to_utc( $first_prev . ' 00:00:00' ), $to_utc( $last_prev . ' 23:59:59' ) ];
+
+			case 'custom':
+				$from = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $custom_from ) ? $custom_from : '';
+				$to   = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $custom_to )   ? $custom_to   : '';
+				return [
+					$from !== '' ? $to_utc( $from . ' 00:00:00' ) : '',
+					$to   !== '' ? $to_utc( $to   . ' 23:59:59' ) : '',
+				];
+
+			case 'all':
+			default:
+				return [ '', '' ];
 		}
 	}
 

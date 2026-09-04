@@ -11,8 +11,55 @@ use Pay4All\Win\Admin\Entries\Page as EntriesPage;
 /** @var bool   $drawn */
 /** @var string $status */
 /** @var string $csv_url */
+/** @var array<int,array<string,mixed>> $contest_fields */
+/** @var string $admin_lang */
+/** @var string $primary_lang */
 
 $p4all_win_flag = isset( $_GET['draw'] ) ? sanitize_key( wp_unslash( (string) $_GET['draw'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only flash.
+
+// Map each configured field key to (label, resolver). « terms » has no stored
+// value so we skip it. Optional-default keys map to typed DB columns ; custom
+// merchant-added keys read from the JSON custom_fields blob.
+$p4all_win_column_defs = [];
+foreach ( $contest_fields as $p4all_win_field ) {
+	$p4all_win_key = isset( $p4all_win_field['key'] ) ? (string) $p4all_win_field['key'] : '';
+	if ( $p4all_win_key === '' || $p4all_win_key === 'terms' ) { continue; }
+
+	$p4all_win_labels = isset( $p4all_win_field['labels'] ) && is_array( $p4all_win_field['labels'] ) ? $p4all_win_field['labels'] : [];
+	$p4all_win_label  = '';
+	foreach ( [ $admin_lang, $primary_lang, 'fr', 'en' ] as $p4all_win_try_lang ) {
+		if ( ! empty( $p4all_win_labels[ $p4all_win_try_lang ] ) ) {
+			$p4all_win_label = (string) $p4all_win_labels[ $p4all_win_try_lang ];
+			break;
+		}
+	}
+	if ( $p4all_win_label === '' ) { $p4all_win_label = $p4all_win_key; }
+
+	$p4all_win_column_defs[] = [
+		'key'   => $p4all_win_key,
+		'label' => $p4all_win_label,
+	];
+}
+
+/**
+ * Extracts the printable value for a given field key from an entry row.
+ * Core / optional-default fields map to their typed column ; anything else
+ * comes from the JSON custom_fields blob (decoded once per row upstream).
+ */
+$p4all_win_read_field = static function ( array $row, string $key, array $decoded_custom ) {
+	switch ( $key ) {
+		case 'firstname':       return (string) ( $row['firstname'] ?? '' );
+		case 'lastname':        return (string) ( $row['lastname']  ?? '' );
+		case 'email':           return (string) ( $row['email']     ?? '' );
+		case 'phone':           return (string) ( $row['phone']     ?? '' );
+		case 'address':         return (string) ( $row['address']   ?? '' );
+		case 'pay4allshop_npa': return (string) ( $row['npa']       ?? '' );
+		case 'city':            return (string) ( $row['city']      ?? '' );
+		case 'country':         return (string) ( $row['country']   ?? '' );
+		case 'question':        return (string) ( $row['question']  ?? '' );
+		default:                return isset( $decoded_custom[ $key ] ) ? (string) $decoded_custom[ $key ] : '';
+	}
+};
 ?>
 <div class="wrap">
 	<h1>
@@ -76,6 +123,52 @@ $p4all_win_flag = isset( $_GET['draw'] ) ? sanitize_key( wp_unslash( (string) $_
 
 			<?php if ( ! $drawn ) : ?>
 				<input type="hidden" name="draw_action" value="draw">
+
+				<?php
+					$p4all_win_period_options = [
+						'all'        => __( 'All entries (no date filter)', 'pay4all-win' ),
+						'today'      => __( 'Today', 'pay4all-win' ),
+						'yesterday'  => __( 'Yesterday', 'pay4all-win' ),
+						'this_month' => __( 'This month', 'pay4all-win' ),
+						'last_month' => __( 'Last month', 'pay4all-win' ),
+						'custom'     => __( 'Custom date range', 'pay4all-win' ),
+					];
+				?>
+				<p>
+					<label for="p4all_win_period" style="font-weight:600;">
+						<?php esc_html_e( 'Draw from participants who entered', 'pay4all-win' ); ?>
+					</label>
+					<br>
+					<select id="p4all_win_period" name="period" style="min-width:260px;">
+						<?php foreach ( $p4all_win_period_options as $p4all_win_period_val => $p4all_win_period_label ) : ?>
+							<option value="<?php echo esc_attr( $p4all_win_period_val ); ?>">
+								<?php echo esc_html( $p4all_win_period_label ); ?>
+							</option>
+						<?php endforeach; ?>
+					</select>
+				</p>
+
+				<p id="p4all_win_period_custom" style="display:none;margin-left:0;">
+					<label for="p4all_win_period_from">
+						<?php esc_html_e( 'From', 'pay4all-win' ); ?>
+					</label>
+					<input type="date" id="p4all_win_period_from" name="period_from" value="">
+					&nbsp;
+					<label for="p4all_win_period_to">
+						<?php esc_html_e( 'To', 'pay4all-win' ); ?>
+					</label>
+					<input type="date" id="p4all_win_period_to" name="period_to" value="">
+				</p>
+				<script>
+				(function () {
+					var sel = document.getElementById('p4all_win_period');
+					var box = document.getElementById('p4all_win_period_custom');
+					if (!sel || !box) { return; }
+					function refresh() { box.style.display = sel.value === 'custom' ? '' : 'none'; }
+					sel.addEventListener('change', refresh);
+					refresh();
+				})();
+				</script>
 
 				<p>
 					<label>
@@ -150,14 +243,14 @@ $p4all_win_flag = isset( $_GET['draw'] ) ? sanitize_key( wp_unslash( (string) $_
 	<?php if ( empty( $entries ) ) : ?>
 		<p><?php esc_html_e( 'No entries yet.', 'pay4all-win' ); ?></p>
 	<?php else : ?>
+		<div style="overflow-x:auto;">
 		<table class="widefat striped">
 			<thead>
 				<tr>
 					<th style="width:70px;"><?php esc_html_e( 'Rank', 'pay4all-win' ); ?></th>
-					<th><?php esc_html_e( 'Name', 'pay4all-win' ); ?></th>
-					<th><?php esc_html_e( 'E-mail', 'pay4all-win' ); ?></th>
-					<th><?php esc_html_e( 'City', 'pay4all-win' ); ?></th>
-					<th><?php esc_html_e( 'Country', 'pay4all-win' ); ?></th>
+					<?php foreach ( $p4all_win_column_defs as $p4all_win_col ) : ?>
+						<th><?php echo esc_html( $p4all_win_col['label'] ); ?></th>
+					<?php endforeach; ?>
 					<th style="width:140px;"><?php esc_html_e( 'Submitted', 'pay4all-win' ); ?></th>
 					<th style="width:90px;"><?php esc_html_e( 'Actions', 'pay4all-win' ); ?></th>
 				</tr>
@@ -167,6 +260,8 @@ $p4all_win_flag = isset( $_GET['draw'] ) ? sanitize_key( wp_unslash( (string) $_
 					$p4all_win_rank = isset( $p4all_win_row['winner_rank'] ) && $p4all_win_row['winner_rank'] !== null
 						? (int) $p4all_win_row['winner_rank'] : 0;
 					$p4all_win_delete_nonce = wp_create_nonce( 'pay4all_win_delete_entry_' . (int) $p4all_win_row['id'] );
+					$p4all_win_custom_decoded = json_decode( (string) ( $p4all_win_row['custom_fields'] ?? '' ), true );
+					if ( ! is_array( $p4all_win_custom_decoded ) ) { $p4all_win_custom_decoded = []; }
 				?>
 					<tr>
 						<td>
@@ -178,12 +273,19 @@ $p4all_win_flag = isset( $_GET['draw'] ) ? sanitize_key( wp_unslash( (string) $_
 								<span style="color:#888;">-</span>
 							<?php endif; ?>
 						</td>
-						<td><?php echo esc_html( trim( ( (string) $p4all_win_row['firstname'] ) . ' ' . ( (string) $p4all_win_row['lastname'] ) ) ); ?></td>
-						<td><a href="mailto:<?php echo esc_attr( (string) $p4all_win_row['email'] ); ?>">
-							<?php echo esc_html( (string) $p4all_win_row['email'] ); ?>
-						</a></td>
-						<td><?php echo esc_html( (string) $p4all_win_row['city'] ); ?></td>
-						<td><?php echo esc_html( (string) $p4all_win_row['country'] ); ?></td>
+						<?php foreach ( $p4all_win_column_defs as $p4all_win_col ) :
+							$p4all_win_value = $p4all_win_read_field( $p4all_win_row, $p4all_win_col['key'], $p4all_win_custom_decoded );
+						?>
+							<td>
+								<?php if ( $p4all_win_col['key'] === 'email' && $p4all_win_value !== '' ) : ?>
+									<a href="mailto:<?php echo esc_attr( $p4all_win_value ); ?>">
+										<?php echo esc_html( $p4all_win_value ); ?>
+									</a>
+								<?php else : ?>
+									<?php echo esc_html( $p4all_win_value ); ?>
+								<?php endif; ?>
+							</td>
+						<?php endforeach; ?>
 						<td style="color:#646970;font-size:12px;">
 							<?php echo esc_html( substr( (string) $p4all_win_row['created_at'], 0, 16 ) ); ?>
 						</td>
@@ -205,5 +307,6 @@ $p4all_win_flag = isset( $_GET['draw'] ) ? sanitize_key( wp_unslash( (string) $_
 				<?php endforeach; ?>
 			</tbody>
 		</table>
+		</div>
 	<?php endif; ?>
 </div>

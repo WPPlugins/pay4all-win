@@ -15,7 +15,7 @@ final class Activator {
 	 * compares this constant to the stored option `pay4all_win_db_version`
 	 * on every boot and re-runs the installer when they diverge.
 	 */
-	public const DB_VERSION = '2';
+	public const DB_VERSION = '3';
 
 	public static function activate() : void {
 		PostTypes::do_register();
@@ -44,14 +44,29 @@ final class Activator {
 	 *  - `marketing_consent` mirrors the checkbox opt-out on the Terms row
 	 *  - `winner_rank` NULL until the draw fills it (1..N)
 	 *
-	 * Unique index on (contest_id, email) enforces the « one entry per
-	 * e-mail per contest » rule at the DB level.
+	 * Non-unique index on (contest_id, email) supports the frequency guard
+	 * in Submission::handle() (« same e-mail can enter again after N days »).
+	 * Older installs shipped with a UNIQUE index there ; the migration below
+	 * drops it before dbDelta re-creates the column set so the same address
+	 * can now enter multiple times when the per-contest re-entry frequency
+	 * allows it.
 	 */
 	public static function install_entries_table() : void {
 		global $wpdb;
 
 		$table   = $wpdb->prefix . 'p4all_contest_entries';
 		$charset = $wpdb->get_charset_collate();
+
+		// Migration: drop the legacy uq_contest_email UNIQUE index if present.
+		// dbDelta doesn't downgrade an existing UNIQUE index to a regular KEY,
+		// so we do it here explicitly - guarded with a SHOW INDEX probe so the
+		// call is a no-op on fresh installs / already-migrated sites.
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- schema probe on our own table, no user input.
+		$has_uq = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM information_schema.STATISTICS WHERE table_schema = DATABASE() AND table_name = %s AND index_name = %s", $table, 'uq_contest_email' ) );
+		if ( $has_uq > 0 ) {
+			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- table name from $wpdb->prefix + literal suffix ; no user input.
+			$wpdb->query( "ALTER TABLE {$table} DROP INDEX uq_contest_email" );
+		}
 
 		$sql = "CREATE TABLE $table (
 			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -74,7 +89,7 @@ final class Activator {
 			user_agent VARCHAR(255) NOT NULL DEFAULT '',
 			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			PRIMARY KEY  (id),
-			UNIQUE KEY uq_contest_email (contest_id, email),
+			KEY idx_contest_email (contest_id, email),
 			KEY idx_contest_created (contest_id, created_at),
 			KEY idx_contest_winner (contest_id, winner_rank)
 		) $charset;";
