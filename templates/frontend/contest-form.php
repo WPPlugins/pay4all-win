@@ -77,7 +77,7 @@ $p4all_win_label = static function ( array $field, string $current_lang, string 
 	<?php endif; ?>
 
 	<?php if ( trim( $description ) !== '' ) : ?>
-		<div class="pay4all-win-desc"><?php echo wp_kses_post( $description ); ?></div>
+		<div class="pay4all-win-desc"><?php echo \Pay4All\Win\Domain\Contest::description_html( $description ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kses runs inside description_html(). ?></div>
 	<?php endif; ?>
 
 	<form class="pay4all-win-form" novalidate>

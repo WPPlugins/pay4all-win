@@ -33,7 +33,6 @@ final class Plugin {
 			Admin\Menu::register();
 			Admin\PluginDetails::register();
 			Admin\PostStates::register();
-			Admin\Dashboard\Page::register();
 			Admin\Settings\Page::register();
 			Admin\Contests\Editor::register();
 			Admin\Contests\ListTable::register();

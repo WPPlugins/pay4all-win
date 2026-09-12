@@ -123,7 +123,7 @@ final class Entry {
 		$params = [ $contest_id ];
 		if ( $from !== '' ) { $where .= ' AND created_at >= %s'; $params[] = $from; }
 		if ( $to   !== '' ) { $where .= ' AND created_at <= %s'; $params[] = $to;   }
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- table + where built from $wpdb->prefix + literal suffix ; values bound via prepare().
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- table + where built from $wpdb->prefix + literal suffix ; %d / %s placeholders live inside $where (dynamic), values bound via prepare().
 		$rows = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$table} WHERE {$where} ORDER BY id ASC", $params ) );
 		return is_array( $rows ) ? array_map( 'intval', $rows ) : [];
 	}

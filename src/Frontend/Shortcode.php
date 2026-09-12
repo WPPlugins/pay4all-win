@@ -115,7 +115,7 @@ final class Shortcode {
 		$start_at    = (string) get_post_meta( $id, Contest::META_START_AT, true );
 		return '<section class="pay4all-win-panel pay4all-win-panel--scheduled">'
 			. '<h2>' . esc_html( $title ) . '</h2>'
-			. ( $description !== '' ? '<div class="pay4all-win-desc">' . wp_kses_post( $description ) . '</div>' : '' )
+			. ( $description !== '' ? '<div class="pay4all-win-desc">' . Contest::description_html( $description ) . '</div>' : '' )
 			. '<p class="pay4all-win-status-line">'
 			. sprintf(
 				/* translators: %s = start date. */

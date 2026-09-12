@@ -222,6 +222,24 @@ final class Contest {
 	}
 
 	/**
+	 * Ready-to-print HTML for a contest description.
+	 *
+	 * The description is edited through wp_editor(), and WordPress stores
+	 * TinyMCE content with the paragraph tags stripped (switchEditors
+	 * runs pre_wpautop() on submit), so what lands in post meta is plain
+	 * text with bare newlines. Printing that raw collapsed every line
+	 * break on the public form — wpautop() rebuilds the paragraphs and
+	 * the <br>, exactly like the_content() does for a post body.
+	 *
+	 * kses runs last so the merchant's HTML is still filtered after the
+	 * paragraphs are restored.
+	 */
+	public static function description_html( string $raw ) : string {
+		if ( trim( $raw ) === '' ) { return ''; }
+		return wp_kses_post( wpautop( $raw ) );
+	}
+
+	/**
 	 * Submit button label for the given language, with a two-step fallback :
 	 *   1. per-contest override in $lang
 	 *   2. per-contest override in the primary language ($fallback)

@@ -17,8 +17,13 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
  */
 final class Menu {
 
-	public const SLUG_TOP       = 'pay4all-win-dashboard';
-	public const SLUG_DASHBOARD = 'pay4all-win-dashboard';
+	/**
+	 * The top-level menu renders the Settings screen : the standalone
+	 * Dashboard page was removed in 1.2.0 (its three counters and its
+	 * shortcuts duplicated the Contests list), so clicking the brand
+	 * menu lands on the screen that actually holds something to do.
+	 */
+	public const SLUG_TOP       = 'pay4all-win-settings';
 	public const SLUG_SETTINGS  = 'pay4all-win-settings';
 	public const SLUG_HELP      = 'pay4all-win-help';
 	public const SLUG_ADDONS    = 'pay4all-win-addons';
@@ -46,18 +51,24 @@ final class Menu {
 			__( 'Pay4All WIN', 'pay4all-win' ),
 			$cap,
 			self::SLUG_TOP,
-			[ Dashboard\Page::class, 'render' ],
+			[ Settings\Page::class, 'render' ],
 			'dashicons-awards',
 			80.2
 		);
 
+		// Registered FIRST, and with the parent's own slug : as long as
+		// the submenu is still empty, add_submenu_page() auto-inserts a
+		// link back to the parent titled « Pay4All WIN ». Claiming the
+		// parent slug straight away suppresses that duplicate and names
+		// the entry « Settings ». Display order is fixed further down by
+		// reorder_submenu(), so Contests still shows on top.
 		add_submenu_page(
 			self::SLUG_TOP,
-			__( 'Dashboard', 'pay4all-win' ),
-			__( 'Dashboard', 'pay4all-win' ),
+			__( 'Settings', 'pay4all-win' ),
+			__( 'Settings', 'pay4all-win' ),
 			$cap,
-			self::SLUG_DASHBOARD,
-			[ Dashboard\Page::class, 'render' ]
+			self::SLUG_SETTINGS,
+			[ Settings\Page::class, 'render' ]
 		);
 
 		add_submenu_page(
@@ -66,15 +77,6 @@ final class Menu {
 			__( 'Contests', 'pay4all-win' ),
 			$cap,
 			'edit.php?post_type=' . PostTypes::CONTEST
-		);
-
-		add_submenu_page(
-			self::SLUG_TOP,
-			__( 'Settings', 'pay4all-win' ),
-			__( 'Settings', 'pay4all-win' ),
-			$cap,
-			self::SLUG_SETTINGS,
-			[ Settings\Page::class, 'render' ]
 		);
 
 		add_submenu_page(
@@ -97,9 +99,11 @@ final class Menu {
 	}
 
 	/**
-	 * Forces the submenu order : Dashboard -> Contests -> Settings.
+	 * Forces the submenu order : Contests -> Settings -> Help -> Add-ons.
 	 * WP would otherwise inject the auto-registered CPT list wherever the
-	 * post type happened to register, which is timing-dependent.
+	 * post type happened to register, which is timing-dependent, and it
+	 * pins the parent-slug entry (Settings) first — we want the contest
+	 * list on top.
 	 */
 	public static function reorder_submenu() : void {
 		global $submenu;
@@ -108,7 +112,6 @@ final class Menu {
 		}
 
 		$desired = [
-			self::SLUG_DASHBOARD,
 			'edit.php?post_type=' . PostTypes::CONTEST,
 			self::SLUG_SETTINGS,
 			self::SLUG_HELP,

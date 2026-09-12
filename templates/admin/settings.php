@@ -45,81 +45,166 @@ if ( $p4all_win_active_tab === 'languages' && ! $show_languages_tab ) {
 		</a>
 	</h2>
 
-	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-top:16px;<?php echo $p4all_win_active_tab === 'emails' ? 'max-width:1080px;' : 'max-width:780px;'; ?>">
+	<?php
+	// The General tab lays its cards and the docked preview out itself, so
+	// it must not be capped at 780px like the single-column tabs.
+	$p4all_win_form_style = 'margin-top:16px;';
+	if ( $p4all_win_active_tab === 'emails' ) {
+		$p4all_win_form_style .= 'max-width:1080px;';
+	} elseif ( $p4all_win_active_tab !== 'general' ) {
+		$p4all_win_form_style .= 'max-width:780px;';
+	}
+	?>
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="<?php echo esc_attr( $p4all_win_form_style ); ?>">
 		<input type="hidden" name="action" value="pay4all_win_save_settings">
 		<input type="hidden" name="active_tab" value="<?php echo esc_attr( $p4all_win_active_tab ); ?>">
 		<?php wp_nonce_field( SettingsPage::NONCE_ACTION, SettingsPage::NONCE_FIELD ); ?>
 
 		<?php if ( $p4all_win_active_tab === 'general' ) : ?>
 
-			<table class="form-table" role="presentation">
-				<tr>
-					<th scope="row">
-						<label for="pay4all_win_notify_email"><?php esc_html_e( 'Admin notification e-mail', 'pay4all-win' ); ?></label>
-					</th>
-					<td>
-						<?php
-						$p4all_win_notify_value = (string) $settings['notify_email'];
-						if ( $p4all_win_notify_value === '' ) {
-							$p4all_win_notify_value = (string) get_option( 'admin_email', '' );
-						}
-						?>
-						<input type="email" class="regular-text" id="pay4all_win_notify_email"
-						       name="notify_email"
-						       value="<?php echo esc_attr( $p4all_win_notify_value ); ?>">
-						<p class="description">
-							<?php esc_html_e( 'Receives one e-mail per new contest entry. Defaults to the site admin e-mail. Leave empty to disable.', 'pay4all-win' ); ?>
-						</p>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Default button background', 'pay4all-win' ); ?></th>
-					<td>
-						<input type="color" name="default_button_bg"
-						       value="<?php echo esc_attr( (string) $settings['default_button_bg'] ); ?>">
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Default button text', 'pay4all-win' ); ?></th>
-					<td>
-						<input type="color" name="default_button_text"
-						       value="<?php echo esc_attr( (string) $settings['default_button_text'] ); ?>">
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Default page background', 'pay4all-win' ); ?></th>
-					<td>
-						<input type="color" name="default_page_bg"
-						       value="<?php echo esc_attr( (string) $settings['default_page_bg'] ); ?>">
-						<p class="description">
-							<?php esc_html_e( 'Applies to the standalone entry page reached by scanning the QR code.', 'pay4all-win' ); ?>
-						</p>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Default page text', 'pay4all-win' ); ?></th>
-					<td>
-						<input type="color" name="default_page_text"
-						       value="<?php echo esc_attr( (string) $settings['default_page_text'] ); ?>">
-						<p class="description">
-							<?php esc_html_e( 'Text colour used on the standalone entry page (labels, titles, description).', 'pay4all-win' ); ?>
-						</p>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Uninstall', 'pay4all-win' ); ?></th>
-					<td>
-						<label>
-							<input type="checkbox" name="uninstall_delete_data" value="1"
-							       <?php checked( ! empty( $settings['uninstall_delete_data'] ) ); ?>>
-							<?php esc_html_e( 'Delete contests, entries and settings when the plugin is uninstalled', 'pay4all-win' ); ?>
-						</label>
-						<p class="description">
-							<?php esc_html_e( 'Off by default. Turn on only if you want a clean removal (no recovery afterwards).', 'pay4all-win' ); ?>
-						</p>
-					</td>
-				</tr>
-			</table>
+			<?php // Same two-column shell as Pay4All Shop's Couleur tab : the
+			// settings live in cards on the left, the live preview docks on
+			// the right from 1400px up and follows the scroll. Below that
+			// width everything stacks and the preview lands at the bottom. ?>
+			<div class="p4all-win-display-layout">
+			<div class="p4all-win-sections">
+
+				<section class="p4all-win-section">
+					<h2><?php esc_html_e( 'Notifications', 'pay4all-win' ); ?></h2>
+					<table class="form-table" role="presentation">
+						<tr>
+							<th scope="row">
+								<label for="pay4all_win_notify_email"><?php esc_html_e( 'Admin notification e-mail', 'pay4all-win' ); ?></label>
+							</th>
+							<td>
+								<?php
+								$p4all_win_notify_value = (string) $settings['notify_email'];
+								if ( $p4all_win_notify_value === '' ) {
+									$p4all_win_notify_value = (string) get_option( 'admin_email', '' );
+								}
+								?>
+								<input type="email" class="regular-text" id="pay4all_win_notify_email"
+								       name="notify_email"
+								       value="<?php echo esc_attr( $p4all_win_notify_value ); ?>">
+								<p class="description">
+									<?php esc_html_e( 'Receives one e-mail per new contest entry. Defaults to the site admin e-mail. Leave empty to disable.', 'pay4all-win' ); ?>
+								</p>
+							</td>
+						</tr>
+					</table>
+				</section>
+
+				<section class="p4all-win-section">
+					<h2><?php esc_html_e( 'Entry page', 'pay4all-win' ); ?></h2>
+					<p class="description">
+						<?php esc_html_e( 'Colours of the standalone entry page reached by scanning the QR code.', 'pay4all-win' ); ?>
+					</p>
+					<table class="form-table" role="presentation">
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Default page background', 'pay4all-win' ); ?></th>
+							<td>
+								<input type="color" name="default_page_bg"
+								       value="<?php echo esc_attr( (string) $settings['default_page_bg'] ); ?>">
+							</td>
+						</tr>
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Default page text', 'pay4all-win' ); ?></th>
+							<td>
+								<input type="color" name="default_page_text"
+								       value="<?php echo esc_attr( (string) $settings['default_page_text'] ); ?>">
+								<p class="description">
+									<?php esc_html_e( 'Text colour used on the standalone entry page (labels, titles, description).', 'pay4all-win' ); ?>
+								</p>
+							</td>
+						</tr>
+					</table>
+				</section>
+
+				<section class="p4all-win-section">
+					<h2><?php esc_html_e( 'Buttons', 'pay4all-win' ); ?></h2>
+					<table class="form-table" role="presentation">
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Default button background', 'pay4all-win' ); ?></th>
+							<td>
+								<input type="color" name="default_button_bg"
+								       value="<?php echo esc_attr( (string) $settings['default_button_bg'] ); ?>">
+							</td>
+						</tr>
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Default button text', 'pay4all-win' ); ?></th>
+							<td>
+								<input type="color" name="default_button_text"
+								       value="<?php echo esc_attr( (string) $settings['default_button_text'] ); ?>">
+							</td>
+						</tr>
+					</table>
+				</section>
+
+				<section class="p4all-win-section">
+					<h2><?php esc_html_e( 'Uninstall', 'pay4all-win' ); ?></h2>
+					<table class="form-table" role="presentation">
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Data', 'pay4all-win' ); ?></th>
+							<td>
+								<label>
+									<input type="checkbox" name="uninstall_delete_data" value="1"
+									       <?php checked( ! empty( $settings['uninstall_delete_data'] ) ); ?>>
+									<?php esc_html_e( 'Delete contests, entries and settings when the plugin is uninstalled', 'pay4all-win' ); ?>
+								</label>
+								<p class="description">
+									<?php esc_html_e( 'Off by default. Turn on only if you want a clean removal (no recovery afterwards).', 'pay4all-win' ); ?>
+								</p>
+							</td>
+						</tr>
+					</table>
+				</section>
+
+			</div><?php // .p4all-win-sections ?>
+
+			<?php // ---- Live preview of the public entry form. -------------
+			// A static mock-up, not an iframe : the merchant is judging the
+			// colours, and rendering a real contest meant a network round
+			// trip on every single colour change. admin.js repaints the
+			// blocks below straight from the four colour inputs, so the
+			// feedback is instant and no contest has to exist yet. Same
+			// approach as Pay4All Shop's Couleur tab. ?>
+			<div class="p4all-win-preview-dock">
+				<h2><?php esc_html_e( 'Contest form preview', 'pay4all-win' ); ?></h2>
+
+				<div id="p4all-win-color-preview" class="p4all-win-preview">
+					<h3 class="pv-title"><?php esc_html_e( 'Contest', 'pay4all-win' ); ?></h3>
+					<p class="pv-lead"><strong><?php esc_html_e( 'Create a giveaway in 2 minutes', 'pay4all-win' ); ?></strong></p>
+					<p class="pv-desc"><?php esc_html_e( 'Increase the click-through rate on your ads by redirecting your visitors to a giveaway.', 'pay4all-win' ); ?></p>
+
+					<div class="pv-grid">
+						<div>
+							<label class="pv-label" for="p4all-win-pv-firstname"><?php esc_html_e( 'First name', 'pay4all-win' ); ?> *</label>
+							<input class="pv-input" id="p4all-win-pv-firstname" type="text" value="" disabled>
+						</div>
+						<div>
+							<label class="pv-label" for="p4all-win-pv-lastname"><?php esc_html_e( 'Last name', 'pay4all-win' ); ?> *</label>
+							<input class="pv-input" id="p4all-win-pv-lastname" type="text" value="" disabled>
+						</div>
+					</div>
+
+					<label class="pv-label" for="p4all-win-pv-email"><?php esc_html_e( 'E-mail', 'pay4all-win' ); ?> *</label>
+					<input class="pv-input" id="p4all-win-pv-email" type="email" value="" disabled>
+
+					<label class="pv-label" for="p4all-win-pv-question"><?php esc_html_e( 'What is the best plugin for an e-commerce?', 'pay4all-win' ); ?> *</label>
+					<textarea class="pv-input pv-textarea" id="p4all-win-pv-question" rows="3" disabled></textarea>
+
+					<label class="pv-checkbox">
+						<input type="checkbox" disabled>
+						<span><?php esc_html_e( 'By entering the contest, you accept our Terms and Conditions and our Privacy Policy. Your e-mail address may also be used to send you occasional offers for similar products or services. You may object at any time.', 'pay4all-win' ); ?> *</span>
+					</label>
+
+					<label class="pv-label" for="p4all-win-pv-website"><?php esc_html_e( 'Website', 'pay4all-win' ); ?></label>
+					<input class="pv-input" id="p4all-win-pv-website" type="text" value="" disabled>
+
+					<button type="button" class="pv-submit" disabled><?php esc_html_e( "I'm trying my luck", 'pay4all-win' ); ?></button>
+				</div>
+			</div><?php // .p4all-win-preview-dock ?>
+			</div><?php // .p4all-win-display-layout ?>
 
 		<?php elseif ( $p4all_win_active_tab === 'emails' ) :
 			// The E-mails tab renders TWO independent forms : the test-send
@@ -475,4 +560,5 @@ if ( $p4all_win_active_tab === 'languages' && ! $show_languages_tab ) {
 			</p>
 		</form>
 		<?php endif; ?>
+
 </div>

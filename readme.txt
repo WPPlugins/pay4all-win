@@ -4,7 +4,7 @@ Tags: contest, giveaway, sweepstake, form, multilingual
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,6 +65,14 @@ The complete, non-minified source of this plugin is bundled inside the ZIP itsel
 The QR code encoder at `src/Lib/QrEncoder.php` is an original, from-scratch implementation of ISO/IEC 18004 (byte mode, EC level L, versions 1-9) written under this plugin's own GPL v2 license. No third-party QR library is bundled.
 
 == Changelog ==
+
+= 1.2.0 =
+* Suppression de la page Tableau de bord : le menu Pay4All WIN ouvre désormais les Réglages, et le sous-menu commence par Concours.
+* Réglages › Général : les options sont regroupées en panneaux (Notifications, Page de participation, Boutons, Désinstallation), sur le même modèle que l'onglet Couleur de Pay4All Shop.
+* Réglages › Général : nouvel aperçu du formulaire du concours, ancré à droite à partir de 1400 px de large et suivant le défilement. Les quatre sélecteurs de couleurs le mettent à jour immédiatement, sans passer par Enregistrer et sans qu'un concours ait besoin d'exister.
+* Correction : les retours à la ligne de la description du concours sont désormais respectés sur le formulaire public, la page de fin et la page programmée.
+* Correction : les feuilles de style et scripts d'administration sont versionnés sur la date du fichier, pour qu'une correction visuelle ne reste plus bloquée dans le cache du navigateur.
+* Traductions FR / DE / IT complétées pour les nouvelles chaînes.
 
 = 1.1.1 =
 * Page Participations : une colonne par champ du concours, libellé dans la langue de l'admin.

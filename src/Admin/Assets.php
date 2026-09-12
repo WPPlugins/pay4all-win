@@ -23,14 +23,14 @@ final class Assets {
 			'pay4all-win-admin',
 			P4ALL_WIN_URL . 'assets/css/admin.css',
 			[ 'dashicons' ],
-			P4ALL_WIN_VERSION
+			self::asset_version( 'assets/css/admin.css' )
 		);
 		// jquery-ui-sortable ships with WP core, no external dep.
 		wp_enqueue_script(
 			'pay4all-win-admin',
 			P4ALL_WIN_URL . 'assets/js/admin.js',
 			[ 'jquery', 'jquery-ui-sortable' ],
-			P4ALL_WIN_VERSION,
+			self::asset_version( 'assets/js/admin.js' ),
 			true
 		);
 		// QR-preview refresh config : the admin JS calls back to
@@ -44,6 +44,21 @@ final class Assets {
 				'nonce'  => wp_create_nonce( \Pay4All\Win\Lib\QrRenderer::NONCE ),
 			],
 		] );
+	}
+
+	/**
+	 * Cache-busting version for an admin asset : the file's own mtime,
+	 * falling back to the plugin version when the file can't be stat'ed.
+	 *
+	 * The plugin version alone is not enough : a CSS or JS fix shipped
+	 * without a version bump keeps the exact same `?ver=` value, so every
+	 * browser happily serves the stale copy and the fix looks like it did
+	 * nothing. Keying on the mtime means editing the file is enough, which
+	 * also leaves the version number free for release management.
+	 */
+	private static function asset_version( string $relative_path ) : string {
+		$mtime = @filemtime( P4ALL_WIN_PATH . $relative_path );
+		return $mtime ? (string) $mtime : P4ALL_WIN_VERSION;
 	}
 
 	private static function is_plugin_screen( string $hook ) : bool {

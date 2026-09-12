@@ -1013,3 +1013,107 @@ msgstr ""
 #: templates/admin/entries.php
 msgid "No e-mail will be sent (both notification options are unchecked)."
 msgstr ""
+
+#: src/Admin/Settings/Page.php
+msgid "(no title) #%d"
+msgstr ""
+
+#: src/Admin/Settings/Page.php
+msgid "draft"
+msgstr ""
+
+#: src/Admin/Settings/Page.php
+msgid "scheduled"
+msgstr ""
+
+#: src/Admin/Settings/Page.php
+msgid "pending review"
+msgstr ""
+
+#: templates/admin/settings.php
+msgid "Contest form preview"
+msgstr ""
+
+#: templates/admin/settings.php
+msgid "The public entry form, exactly as a visitor sees it, with the colours saved above. The form is frozen here: nothing can be submitted from this preview, so no test entry is recorded."
+msgstr ""
+
+#: templates/admin/settings.php
+msgid "No contest yet. Create one to see its form here."
+msgstr ""
+
+#: templates/admin/settings.php
+msgid "Create a contest"
+msgstr ""
+
+#: templates/admin/settings.php
+msgid "Language"
+msgstr ""
+
+#: templates/admin/settings.php
+msgid "Refresh preview"
+msgstr ""
+
+#: templates/admin/settings.php
+msgid "Open in a new tab"
+msgstr ""
+
+#: templates/admin/settings.php
+msgid "Publish this form on any page with %s."
+msgstr ""
+
+#: templates/admin/settings.php
+msgid "Notifications"
+msgstr ""
+
+#: templates/admin/settings.php
+msgid "Buttons"
+msgstr ""
+
+#: templates/admin/settings.php
+msgid "Entry page"
+msgstr ""
+
+#: templates/admin/settings.php
+msgid "Data"
+msgstr ""
+
+#: templates/admin/settings.php
+msgid "Colours of the standalone entry page reached by scanning the QR code."
+msgstr ""
+
+#: templates/admin/settings.php
+msgid "The public entry form, exactly as a visitor sees it. The four colour pickers update it immediately, before saving. The form is frozen here: nothing can be submitted from this preview, so no test entry is recorded."
+msgstr ""
+
+#: templates/admin/settings.php
+msgid "Create a giveaway in 2 minutes"
+msgstr ""
+
+#: templates/admin/settings.php
+msgid "Increase the click-through rate on your ads by redirecting your visitors to a giveaway."
+msgstr ""
+
+#: templates/admin/settings.php
+msgid "First name"
+msgstr ""
+
+#: templates/admin/settings.php
+msgid "Last name"
+msgstr ""
+
+#: templates/admin/settings.php
+msgid "What is the best plugin for an e-commerce?"
+msgstr ""
+
+#: templates/admin/settings.php
+msgid "By entering the contest, you accept our Terms and Conditions and our Privacy Policy. Your e-mail address may also be used to send you occasional offers for similar products or services. You may object at any time."
+msgstr ""
+
+#: templates/admin/settings.php
+msgid "Website"
+msgstr ""
+
+#: templates/admin/settings.php
+msgid "I'm trying my luck"
+msgstr ""

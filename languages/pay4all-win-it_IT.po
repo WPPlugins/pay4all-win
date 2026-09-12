@@ -1097,3 +1097,107 @@ msgstr "una volta all'anno"
 #: src/Frontend/Submission.php
 msgid "You have already entered this contest recently. Entries are limited to %s per e-mail address."
 msgstr "Hai già partecipato di recente a questo concorso. Le partecipazioni sono limitate a %s per indirizzo e-mail."
+
+#: src/Admin/Settings/Page.php
+msgid "(no title) #%d"
+msgstr "(senza titolo) #%d"
+
+#: src/Admin/Settings/Page.php
+msgid "draft"
+msgstr "bozza"
+
+#: src/Admin/Settings/Page.php
+msgid "scheduled"
+msgstr "programmato"
+
+#: src/Admin/Settings/Page.php
+msgid "pending review"
+msgstr "in attesa di revisione"
+
+#: templates/admin/settings.php
+msgid "Contest form preview"
+msgstr "Anteprima del modulo del concorso"
+
+#: templates/admin/settings.php
+msgid "The public entry form, exactly as a visitor sees it, with the colours saved above. The form is frozen here: nothing can be submitted from this preview, so no test entry is recorded."
+msgstr "Il modulo di partecipazione pubblico, esattamente come lo vede un visitatore, con i colori salvati qui sopra. Il modulo è bloccato qui: non è possibile inviare nulla da questa anteprima, quindi non viene registrata alcuna partecipazione di prova."
+
+#: templates/admin/settings.php
+msgid "No contest yet. Create one to see its form here."
+msgstr "Nessun concorso per ora. Creane uno per vederne il modulo qui."
+
+#: templates/admin/settings.php
+msgid "Create a contest"
+msgstr "Crea un concorso"
+
+#: templates/admin/settings.php
+msgid "Language"
+msgstr "Lingua"
+
+#: templates/admin/settings.php
+msgid "Refresh preview"
+msgstr "Aggiorna anteprima"
+
+#: templates/admin/settings.php
+msgid "Open in a new tab"
+msgstr "Apri in una nuova scheda"
+
+#: templates/admin/settings.php
+msgid "Publish this form on any page with %s."
+msgstr "Pubblica questo modulo su qualsiasi pagina con %s."
+
+#: templates/admin/settings.php
+msgid "Notifications"
+msgstr "Notifiche"
+
+#: templates/admin/settings.php
+msgid "Buttons"
+msgstr "Pulsanti"
+
+#: templates/admin/settings.php
+msgid "Entry page"
+msgstr "Pagina di partecipazione"
+
+#: templates/admin/settings.php
+msgid "Data"
+msgstr "Dati"
+
+#: templates/admin/settings.php
+msgid "Colours of the standalone entry page reached by scanning the QR code."
+msgstr "Colori della pagina di partecipazione autonoma raggiunta scansionando il codice QR."
+
+#: templates/admin/settings.php
+msgid "The public entry form, exactly as a visitor sees it. The four colour pickers update it immediately, before saving. The form is frozen here: nothing can be submitted from this preview, so no test entry is recorded."
+msgstr "Il modulo di partecipazione pubblico, esattamente come lo vede un visitatore. I quattro selettori di colore lo aggiornano immediatamente, prima del salvataggio. Il modulo è bloccato qui: non è possibile inviare nulla da questa anteprima, quindi non viene registrata alcuna partecipazione di prova."
+
+#: templates/admin/settings.php
+msgid "Create a giveaway in 2 minutes"
+msgstr "Crea un concorso in 2 minuti"
+
+#: templates/admin/settings.php
+msgid "Increase the click-through rate on your ads by redirecting your visitors to a giveaway."
+msgstr "Aumenta il tasso di clic dei tuoi annunci reindirizzando i visitatori verso un concorso."
+
+#: templates/admin/settings.php
+msgid "First name"
+msgstr "Nome"
+
+#: templates/admin/settings.php
+msgid "Last name"
+msgstr "Cognome"
+
+#: templates/admin/settings.php
+msgid "What is the best plugin for an e-commerce?"
+msgstr "Qual è la migliore estensione per un e-commerce?"
+
+#: templates/admin/settings.php
+msgid "By entering the contest, you accept our Terms and Conditions and our Privacy Policy. Your e-mail address may also be used to send you occasional offers for similar products or services. You may object at any time."
+msgstr "Partecipando al concorso accetti le nostre Condizioni generali di vendita e la nostra Informativa sulla privacy. Il tuo indirizzo e-mail potrà inoltre essere utilizzato per inviarti occasionalmente offerte su prodotti o servizi simili. Puoi opporti in qualsiasi momento."
+
+#: templates/admin/settings.php
+msgid "Website"
+msgstr "Sito web"
+
+#: templates/admin/settings.php
+msgid "I'm trying my luck"
+msgstr "Tento la fortuna"

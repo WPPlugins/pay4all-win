@@ -157,13 +157,13 @@ final class Draw {
 
 			case 'this_month':
 				$first = current_time( 'Y-m-01' );
-				$last  = date( 'Y-m-t', strtotime( $first ) ); // last day of month
+				$last  = gmdate( 'Y-m-t', strtotime( $first ) ); // last day of month
 				return [ $to_utc( $first . ' 00:00:00' ), $to_utc( $last . ' 23:59:59' ) ];
 
 			case 'last_month':
 				$first_this = strtotime( current_time( 'Y-m-01' ) );
-				$last_prev  = date( 'Y-m-d', strtotime( '-1 day', $first_this ) );
-				$first_prev = date( 'Y-m-01', strtotime( $last_prev ) );
+				$last_prev  = gmdate( 'Y-m-d', strtotime( '-1 day', $first_this ) );
+				$first_prev = gmdate( 'Y-m-01', strtotime( $last_prev ) );
 				return [ $to_utc( $first_prev . ' 00:00:00' ), $to_utc( $last_prev . ' 23:59:59' ) ];
 
 			case 'custom':

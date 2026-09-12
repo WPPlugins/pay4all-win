@@ -396,4 +396,50 @@
 			input.style.background = orig;
 		}, 800);
 	});
+	// ---- Live contest-form preview (Settings > General) ---------------
+	// The preview is a static mock-up, not an iframe : every colour change
+	// repaints it on the spot, with no network round trip and no contest
+	// needing to exist. Same approach as Pay4All Shop's Couleur tab.
+	(function () {
+		var preview = document.getElementById('p4all-win-color-preview');
+		if (!preview) { return; }
+
+		var submit = preview.querySelector('.pv-submit');
+		var labels = preview.querySelectorAll('.pv-label, .pv-title, .pv-lead, .pv-desc, .pv-checkbox');
+		var inputs = preview.querySelectorAll('.pv-input');
+
+		function colour(name, fallback) {
+			var input = document.querySelector('[name="' + name + '"]');
+			if (input && /^#[0-9a-f]{6}$/i.test(input.value)) { return input.value; }
+			return fallback;
+		}
+
+		function apply() {
+			var pageBg   = colour('default_page_bg', '#ffffff');
+			var pageText = colour('default_page_text', '#222222');
+
+			preview.style.background = pageBg;
+			preview.style.color      = pageText;
+			labels.forEach(function (el) { el.style.color = pageText; });
+			// The fields keep the page background so the mock-up matches the
+			// real entry page, where they inherit it too.
+			inputs.forEach(function (el) { el.style.color = pageText; });
+
+			if (submit) {
+				submit.style.background = colour('default_button_bg', '#0d6efd');
+				submit.style.color      = colour('default_button_text', '#ffffff');
+			}
+		}
+
+		['default_page_bg', 'default_page_text', 'default_button_bg', 'default_button_text']
+			.forEach(function (name) {
+				var input = document.querySelector('[name="' + name + '"]');
+				if (!input) { return; }
+				input.addEventListener('input', apply);
+				input.addEventListener('change', apply);
+			});
+
+		apply();
+	})();
+
 })(window.jQuery);
