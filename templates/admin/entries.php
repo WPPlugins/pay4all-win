@@ -24,6 +24,9 @@ $p4all_win_column_defs = [];
 foreach ( $contest_fields as $p4all_win_field ) {
 	$p4all_win_key = isset( $p4all_win_field['key'] ) ? (string) $p4all_win_field['key'] : '';
 	if ( $p4all_win_key === '' || $p4all_win_key === 'terms' ) { continue; }
+	// HTML blocks are presentation on the form, never stored on entries,
+	// so they must not surface as a column in the participants listing.
+	if ( isset( $p4all_win_field['type'] ) && (string) $p4all_win_field['type'] === 'html' ) { continue; }
 
 	$p4all_win_labels = isset( $p4all_win_field['labels'] ) && is_array( $p4all_win_field['labels'] ) ? $p4all_win_field['labels'] : [];
 	$p4all_win_label  = '';

@@ -72,6 +72,19 @@ msgid "Checkbox"
 msgstr "Casella di spunta"
 
 #: src/Admin/Contests/FieldBuilder.php:44
+msgid "Checkboxes (multiple choice)"
+msgstr "Caselle di spunta (scelta multipla)"
+
+#: src/Admin/Contests/FieldBuilder.php:46
+msgid "HTML content (no input)"
+msgstr "Contenuto HTML (senza input)"
+
+#. translators: %s = language code (fr/de/it/en).
+#: templates/admin/contest-edit-fields.php
+msgid "HTML (%s)"
+msgstr "HTML (%s)"
+
+#: src/Admin/Contests/FieldBuilder.php:44
 msgid "Date"
 msgstr "Data"
 

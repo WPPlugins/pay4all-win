@@ -43,6 +43,17 @@ final class Assets {
 				'action' => \Pay4All\Win\Lib\QrRenderer::AJAX_ACTION,
 				'nonce'  => wp_create_nonce( \Pay4All\Win\Lib\QrRenderer::NONCE ),
 			],
+			// Label templates used by the field builder JS when it swaps a
+			// row's per-language <input> for a <textarea> (or back) as the
+			// merchant flips the type dropdown between « html » and any
+			// other type. Kept server-side so the strings go through the
+			// same .po/.mo pipeline as the rest of the plugin.
+			'i18n'   => [
+				/* translators: %s = language code (fr/de/it/en). */
+				'labelText' => __( 'Label (%s)', 'pay4all-win' ),
+				/* translators: %s = language code (fr/de/it/en). */
+				'labelHtml' => __( 'HTML (%s)', 'pay4all-win' ),
+			],
 		] );
 	}
 

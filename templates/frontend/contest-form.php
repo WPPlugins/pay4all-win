@@ -96,10 +96,24 @@ $p4all_win_label = static function ( array $field, string $current_lang, string 
 		?>
 
 			<?php // -- Special core types ---------------------------------- ?>
-			<?php if ( $p4all_win_type === 'terms' ) : ?>
+			<?php if ( $p4all_win_type === 'html' ) : ?>
+				<?php // Merchant-provided HTML blob : rendered without a <label>
+				      // wrapper (no input, no per-field star) so the block can
+				      // hold headings, images, notices etc. as-is. `wp_kses_post`
+				      // was applied at save time in FieldBuilder::sanitize so
+				      // the payload is already scrubbed of scripts / handlers. ?>
+				<div class="pay4all-win-html <?php echo esc_attr( $p4all_win_wcls ); ?>">
+					<?php echo wp_kses_post( $p4all_win_lbl ); ?>
+				</div>
+
+			<?php elseif ( $p4all_win_type === 'terms' ) : ?>
+				<?php // Terms are always required (the whole checkbox validates
+				      // the submission) so the trailing « * » adds no info here
+				      // and just clutters an already-long paragraph. Kept the
+				      // star on ordinary required inputs above. ?>
 				<label class="pay4all-win-checkbox">
 					<input type="checkbox" name="terms" required>
-					<span><?php echo esc_html( $p4all_win_lbl ); ?><?php echo esc_html( $p4all_win_star ); ?></span>
+					<span><?php echo esc_html( $p4all_win_lbl ); ?></span>
 				</label>
 
 			<?php elseif ( $p4all_win_key === 'firstname' || $p4all_win_key === 'lastname' ) : ?>
@@ -196,6 +210,23 @@ $p4all_win_label = static function ( array $field, string $current_lang, string 
 						case 'checkbox': ?>
 							<span>
 								<input type="checkbox" name="<?php echo esc_attr( $p4all_win_name ); ?>" value="1">
+							</span>
+							<?php break;
+						case 'checkboxes': ?>
+							<?php // Multi-choice: name is `cf[key][]` so PHP delivers an
+							      // array. `required` is not attached to any individual
+							      // checkbox (the browser would then force ALL boxes to be
+							      // ticked instead of at least one) — the server-side check
+							      // in Submission.php enforces the required rule. ?>
+							<span class="pay4all-win-checkboxes">
+								<?php foreach ( (array) ( $p4all_win_field['options'] ?? [] ) as $p4all_win_opt ) : ?>
+									<label class="pay4all-win-checkbox">
+										<input type="checkbox"
+										       name="<?php echo esc_attr( $p4all_win_name ); ?>[]"
+										       value="<?php echo esc_attr( (string) $p4all_win_opt ); ?>">
+										<?php echo esc_html( (string) $p4all_win_opt ); ?>
+									</label>
+								<?php endforeach; ?>
 							</span>
 							<?php break;
 						default: ?>

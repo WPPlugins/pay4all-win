@@ -106,6 +106,9 @@ final class Csv {
 	private static function collect_custom_keys( array $entries, int $contest_id ) : array {
 		$keys = [];
 		foreach ( Contest::custom_fields( $contest_id ) as $f ) {
+			// HTML blocks are presentation only ; they carry no submitted
+			// value and must not surface as an empty column in the CSV.
+			if ( isset( $f['type'] ) && (string) $f['type'] === 'html' ) { continue; }
 			if ( isset( $f['key'] ) ) { $keys[ (string) $f['key'] ] = true; }
 		}
 		foreach ( $entries as $row ) {

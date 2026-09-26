@@ -4,7 +4,7 @@ Tags: contest, giveaway, sweepstake, form, multilingual
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,6 +65,10 @@ The complete, non-minified source of this plugin is bundled inside the ZIP itsel
 The QR code encoder at `src/Lib/QrEncoder.php` is an original, from-scratch implementation of ISO/IEC 18004 (byte mode, EC level L, versions 1-9) written under this plugin's own GPL v2 license. No third-party QR library is bundled.
 
 == Changelog ==
+
+= 1.2.1 =
+* Nouveau type de champ « Cases à cocher (choix multiples) » dans l'éditeur de concours : l'admin saisit les options une par ligne, le visiteur peut en cocher plusieurs.
+* Les valeurs multi-choix sont enregistrées et exportées en CSV sur une seule ligne séparée par des virgules.
 
 = 1.2.0 =
 * Suppression de la page Tableau de bord : le menu Pay4All WIN ouvre désormais les Réglages, et le sous-menu commence par Concours.

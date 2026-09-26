@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Pay4All WIN
  * Description:       Run multilingual online contests: build entry forms with drag-and-drop, print QR-codes, draw random winners and broadcast results by e-mail. Standalone, no WooCommerce required. Optional customer sync when Pay4All Shop is installed.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Requires at least: 5.9
  * Requires PHP:      7.4
  * Tested up to:      7.1
@@ -22,7 +22,7 @@ if ( defined( 'P4ALL_WIN_VERSION' ) ) {
 	return;
 }
 
-define( 'P4ALL_WIN_VERSION',  '1.2.0' );
+define( 'P4ALL_WIN_VERSION',  '1.2.1' );
 define( 'P4ALL_WIN_FILE',     __FILE__ );
 define( 'P4ALL_WIN_PATH',     plugin_dir_path( __FILE__ ) );
 define( 'P4ALL_WIN_URL',      plugin_dir_url( __FILE__ ) );

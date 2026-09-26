@@ -22,8 +22,13 @@ final class Page {
 		$data = [
 			'shop_active'   => is_plugin_active( 'pay4all-form/pay4all-form.php' )
 				|| class_exists( '\\Pay4All\\Form\\Domain\\Customer' ),
-			'twint_active'  => defined( 'PAY4ALL_FOR_TWINT_PLUGIN_VERSION' )
-				|| class_exists( '\\Pay4AllForTwint\\Bootstrap' ),
+			// Pay4All for TWINT ships under the historical `Twnt4All`
+			// namespace (kept for BC with the free-plugin listing on
+			// wp.org) and does NOT define a global version constant, so
+			// checking the class name that the Bootstrap emits + the
+			// canonical plugin path is the only reliable detection.
+			'twint_active'  => is_plugin_active( 'pay4all-for-twint/pay4all-for-twint.php' )
+				|| class_exists( '\\Twnt4All\\Bootstrap' ),
 			'stripe_active' => defined( 'PAY4ALL_FOR_STRIPE_PLUGIN_VERSION' )
 				|| class_exists( '\\Pay4AllForStripe\\Backend\\ConfigPage' ),
 			'mypos_active'  => defined( 'PAY4ALL_FOR_MYPOS_PLUGIN_VERSION' )

@@ -96,6 +96,29 @@ body.pay4all-win-endpoint .pay4all-win-endpoint-wrap {
     background: #fdf3f3;
 }
 
+/* Highlight the whole field wrapper (label + input) when a required
+   field fails validation on submit, so the visitor sees which row to
+   fix even for tiny controls like a checkbox / radio where the input's
+   own red border would be barely visible. Left border + soft red tint
+   + red label text - readable on both dark and light themes. */
+.pay4all-win-form .pay4all-win-field.is-invalid,
+.pay4all-win-form .pay4all-win-checkbox.is-invalid {
+    border-left: 3px solid #d63638;
+    background: rgba(214, 54, 56, 0.06);
+    padding-left: 10px;
+    border-radius: 4px;
+}
+.pay4all-win-form .pay4all-win-field.is-invalid .pay4all-win-label,
+.pay4all-win-form .pay4all-win-checkbox.is-invalid > span {
+    color: #d63638;
+}
+/* The inner control's own red border is redundant once the whole
+   wrapper is tinted - drop the double frame for a calmer look. */
+.pay4all-win-form .pay4all-win-field.is-invalid .is-invalid,
+.pay4all-win-form .pay4all-win-checkbox.is-invalid .is-invalid {
+    background: transparent;
+}
+
 .pay4all-win-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -172,6 +195,26 @@ body.pay4all-win-endpoint .pay4all-win-endpoint-wrap {
     align-items: center;
     gap: 6px;
     font-weight: normal;
+}
+
+/* Multi-choice checkbox group : one option per row, stacked vertically.
+   Each label uses the shared `.pay4all-win-checkbox` class but we
+   override the flex-start alignment (meant for the terms paragraph)
+   since these are short one-line labels. */
+.pay4all-win-checkboxes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 4px;
+}
+.pay4all-win-checkboxes .pay4all-win-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: normal;
+}
+.pay4all-win-checkboxes .pay4all-win-checkbox input[type="checkbox"] {
+    margin-top: 0;
 }
 
 .pay4all-win-submit {

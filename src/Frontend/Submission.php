@@ -135,6 +135,11 @@ final class Submission {
 			$key   = (string) $field['key'];
 			$type  = (string) $field['type'];
 			$reqd  = ! empty( $field['required'] );
+			// HTML fields are pure presentation (rendered as-is on the form),
+			// they carry no <input> and never appear in the submitted payload.
+			// Skip them so we don't clutter the `custom_fields` JSON blob with
+			// empty strings the CSV / admin listing would then have to filter.
+			if ( $type === 'html' ) { continue; }
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- nonce verified in handle() upstream ; value re-sanitized right below via sanitize_text_field / sanitize_textarea_field per row shape.
 			$raw = ( isset( $_POST['cf'] ) && is_array( $_POST['cf'] ) && isset( $_POST['cf'][ $key ] ) ) ? wp_unslash( $_POST['cf'][ $key ] ) : '';
 

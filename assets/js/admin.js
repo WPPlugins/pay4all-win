@@ -12,6 +12,43 @@
 (function ($) {
 	'use strict';
 
+	// Swap each per-language label control inside a row between a single-line
+	// <input> and a multi-line <textarea> when the type flips to / from « html ».
+	// Preserves the `name`, `value` and CSS class so the form submission stays
+	// intact regardless of the type flip history. Also rewrites the accompanying
+	// <span> so the merchant reads « HTML (FR) » instead of « Label (FR) » (and
+	// back) - copy comes from PAY4ALL_WIN_ADMIN.i18n so it stays translated.
+	function swapLabelInputsForType(row, type) {
+		if (!row) { return; }
+		var isHtml = (type === 'html');
+		var i18n   = (window.PAY4ALL_WIN_ADMIN && window.PAY4ALL_WIN_ADMIN.i18n) || {};
+		var tpl    = isHtml ? (i18n.labelHtml || 'HTML (%s)') : (i18n.labelText || 'Label (%s)');
+		row.querySelectorAll('.p4all-win-fields__label-input').forEach(function (wrapEl) {
+			var lang    = wrapEl.getAttribute('data-lang') || '';
+			var lbl     = wrapEl.querySelector('label');
+			if (!lbl) { return; }
+			var span    = lbl.querySelector('span');
+			if (span) { span.textContent = tpl.replace('%s', lang.toUpperCase()); }
+			var current = lbl.querySelector('.p4all-win-fields__label-field');
+			if (!current) { return; }
+			var isTextarea = current.tagName.toLowerCase() === 'textarea';
+			if (isHtml === isTextarea) { return; }  // already the right shape
+			var next;
+			if (isHtml) {
+				next = document.createElement('textarea');
+				next.rows = 6;
+				next.value = current.value;
+			} else {
+				next = document.createElement('input');
+				next.type = 'text';
+				next.value = current.value;
+			}
+			next.name = current.name;
+			next.className = current.className;
+			current.parentNode.replaceChild(next, current);
+		});
+	}
+
 	// ---- Global language switch (Fields metabox) ---------------------
 	// Selecting a language updates the compact-row label AND toggles which
 	// language input is visible inside every open Edit panel.
@@ -125,8 +162,18 @@
 		}
 		var opts = row.querySelector('.p4all-win-fields__options');
 		if (opts) {
-			opts.style.display = (sel.value === 'select' || sel.value === 'radio') ? '' : 'none';
+			opts.style.display = (sel.value === 'select' || sel.value === 'radio' || sel.value === 'checkboxes') ? '' : 'none';
 		}
+		// HTML fields have no <input>, hide the « Required » toggle so the
+		// merchant doesn't try to tick it (server also forces it to false).
+		var req = row.querySelector('.p4all-win-fields__req-label');
+		if (req) {
+			req.hidden = (sel.value === 'html');
+		}
+		// HTML fields carry a multi-line HTML blob per language ; the other
+		// types keep the single-line label input. Swap in place so the
+		// merchant sees the right editor immediately without a page reload.
+		swapLabelInputsForType(row, sel.value);
 	});
 
 	// Recompute which preset options in the picker should be hidden : any
@@ -249,8 +296,16 @@
 			}
 			var opts = row.querySelector('.p4all-win-fields__options');
 			if (opts) {
-				opts.style.display = (effectiveType === 'select' || effectiveType === 'radio') ? '' : 'none';
+				opts.style.display = (effectiveType === 'select' || effectiveType === 'radio' || effectiveType === 'checkboxes') ? '' : 'none';
 			}
+			var req = row.querySelector('.p4all-win-fields__req-label');
+			if (req) {
+				req.hidden = (effectiveType === 'html');
+			}
+			// Same input/textarea swap as the change handler above so a
+			// freshly-added « HTML content » field gets the multi-line editor
+			// straight away, matching the render used on subsequent edits.
+			swapLabelInputsForType(row, effectiveType);
 		}
 
 		// Presets seed per-language label inputs so the merchant sees

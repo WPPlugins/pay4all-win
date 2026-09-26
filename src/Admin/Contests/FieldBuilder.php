@@ -41,7 +41,9 @@ final class FieldBuilder {
 			'select'   => __( 'Drop-down', 'pay4all-win' ),
 			'radio'    => __( 'Radio buttons', 'pay4all-win' ),
 			'checkbox' => __( 'Checkbox', 'pay4all-win' ),
+			'checkboxes' => __( 'Checkboxes (multiple choice)', 'pay4all-win' ),
 			'date'     => __( 'Date', 'pay4all-win' ),
+			'html'     => __( 'HTML content (no input)', 'pay4all-win' ),
 		];
 	}
 
@@ -447,10 +449,20 @@ final class FieldBuilder {
 			foreach ( $supported_languages as $lang ) {
 				$lang = sanitize_key( (string) $lang );
 				$val  = isset( $raw_labels[ $lang ] ) ? (string) $raw_labels[ $lang ] : '';
-				// Terms label may be a long paragraph : allow textarea sanitize.
-				$labels[ $lang ] = $type === 'terms'
-					? sanitize_textarea_field( $val )
-					: sanitize_text_field( $val );
+				// Sanitize per type :
+				//   - html    -> wp_kses_post to preserve tags (links, images,
+				//               headings...) while stripping <script> and
+				//               event handlers ; only merchants with edit_posts
+				//               reach this UI so the surface stays trusted.
+				//   - terms   -> multiline plain text
+				//   - default -> single-line plain text
+				if ( $type === 'html' ) {
+					$labels[ $lang ] = wp_kses_post( $val );
+				} elseif ( $type === 'terms' ) {
+					$labels[ $lang ] = sanitize_textarea_field( $val );
+				} else {
+					$labels[ $lang ] = sanitize_text_field( $val );
+				}
 			}
 			// Backfill missing translations from the primary language or the default.
 			$primary = $supported_languages[0] ?? 'fr';
@@ -466,9 +478,9 @@ final class FieldBuilder {
 				}
 			}
 
-			// Options for select / radio.
+			// Options for select / radio / checkboxes (multi-choice).
 			$options = [];
-			if ( in_array( $type, [ 'select', 'radio' ], true ) && isset( $row['options'] ) ) {
+			if ( in_array( $type, [ 'select', 'radio', 'checkboxes' ], true ) && isset( $row['options'] ) ) {
 				$raw = is_array( $row['options'] )
 					? implode( "\n", array_map( 'strval', $row['options'] ) )
 					: (string) $row['options'];
@@ -493,8 +505,10 @@ final class FieldBuilder {
 				'locked'   => $is_locked_core,
 				// Locked fields stay required. Optional defaults default to
 				// required when re-added but the merchant can flip them off
-				// via the checkbox once present.
-				'required' => $is_locked_core ? true : ! empty( $row['required'] ),
+				// via the checkbox once present. HTML fields are pure
+				// presentation (no <input>) so `required` is meaningless -
+				// force it off to avoid a stray red-star badge in the editor.
+				'required' => $is_locked_core ? true : ( $type === 'html' ? false : ! empty( $row['required'] ) ),
 				'width'    => $width,
 				'labels'   => $labels,
 				'options'  => $options,

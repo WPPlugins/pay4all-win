@@ -40,8 +40,12 @@ $p4all_win_widths = [ 25, 50, 75, 100 ];
 			$p4all_win_width    = (int)    ( $p4all_win_field['width']  ?? 100 );
 			$p4all_win_labels   = isset( $p4all_win_field['labels'] ) && is_array( $p4all_win_field['labels'] ) ? $p4all_win_field['labels'] : [];
 			$p4all_win_options  = isset( $p4all_win_field['options'] ) && is_array( $p4all_win_field['options'] ) ? implode( "\n", $p4all_win_field['options'] ) : '';
-			$p4all_win_shows_options = in_array( $p4all_win_type, [ 'select', 'radio' ], true );
+			$p4all_win_shows_options = in_array( $p4all_win_type, [ 'select', 'radio', 'checkboxes' ], true );
 			$p4all_win_is_terms      = $p4all_win_type === 'terms';
+			// HTML fields hold a per-language HTML blob in `labels` and have
+			// no submitted value, so they render like the terms row : textarea
+			// per language, no « Required » checkbox.
+			$p4all_win_is_html       = $p4all_win_type === 'html';
 			$p4all_win_prefix        = 'p4all_win_fields[' . (int) $p4all_win_idx . ']';
 			$p4all_win_type_label    = $field_types[ $p4all_win_type ] ?? $p4all_win_type;
 		?>
@@ -123,10 +127,13 @@ $p4all_win_widths = [ 25, 50, 75, 100 ];
 							</select>
 						</label>
 
-						<label class="p4all-win-fields__req-label">
+						<label class="p4all-win-fields__req-label" <?php echo $p4all_win_is_html ? 'hidden' : ''; ?>>
 							<?php if ( $p4all_win_locked ) : ?>
 								<input type="hidden" name="<?php echo esc_attr( $p4all_win_prefix ); ?>[required]" value="1">
 								<span>✓ <?php esc_html_e( 'Required', 'pay4all-win' ); ?></span>
+							<?php elseif ( $p4all_win_is_html ) : ?>
+								<?php // HTML fields have no <input>, no required semantics. Emit a hidden 0 so a stale « checked » cookie doesn't sneak in on submit. ?>
+								<input type="hidden" name="<?php echo esc_attr( $p4all_win_prefix ); ?>[required]" value="0">
 							<?php else : ?>
 								<input type="checkbox" name="<?php echo esc_attr( $p4all_win_prefix ); ?>[required]"
 								       value="1" <?php checked( $p4all_win_required ); ?>>
@@ -143,12 +150,17 @@ $p4all_win_widths = [ 25, 50, 75, 100 ];
 							     <?php echo $p4all_win_lang === $primary_language ? '' : 'hidden'; ?>>
 								<label>
 									<span><?php
-										/* translators: %s = language code (fr/de/it/en). */
-										echo esc_html( sprintf( __( 'Label (%s)', 'pay4all-win' ), strtoupper( $p4all_win_lang ) ) );
+										if ( $p4all_win_is_html ) {
+											/* translators: %s = language code (fr/de/it/en). */
+											echo esc_html( sprintf( __( 'HTML (%s)', 'pay4all-win' ), strtoupper( $p4all_win_lang ) ) );
+										} else {
+											/* translators: %s = language code (fr/de/it/en). */
+											echo esc_html( sprintf( __( 'Label (%s)', 'pay4all-win' ), strtoupper( $p4all_win_lang ) ) );
+										}
 									?></span>
-									<?php if ( $p4all_win_is_terms ) : ?>
+									<?php if ( $p4all_win_is_terms || $p4all_win_is_html ) : ?>
 										<textarea name="<?php echo esc_attr( $p4all_win_prefix ); ?>[labels][<?php echo esc_attr( $p4all_win_lang ); ?>]"
-										          rows="4" class="p4all-win-fields__label-field"><?php echo esc_textarea( $p4all_win_val ); ?></textarea>
+										          rows="<?php echo $p4all_win_is_html ? 6 : 4; ?>" class="p4all-win-fields__label-field"><?php echo esc_textarea( $p4all_win_val ); ?></textarea>
 									<?php else : ?>
 										<input type="text"
 										       name="<?php echo esc_attr( $p4all_win_prefix ); ?>[labels][<?php echo esc_attr( $p4all_win_lang ); ?>]"

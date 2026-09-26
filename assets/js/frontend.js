@@ -12,8 +12,28 @@
 	var cfg = window.PAY4ALL_WIN;
 
 	function markError( form, key, message ) {
-		var input = form.querySelector( '[name="' + key + '"], [name="cf[' + key.replace( /^cf__/, '' ) + ']"]' );
-		if ( input ) { input.classList.add( 'is-invalid' ); }
+		// Server sends error keys as either a plain field name (« firstname »,
+		// « email », « terms ») or « cf__<key> » for merchant-added custom
+		// fields. Their inputs on the page carry the matching `name` :
+		// « firstname », « cf[address] » or « cf[my_key][] » (checkboxes
+		// multi-choice). Query all three shapes at once so every requiredness
+		// error lands on a real DOM node.
+		var stripped = key.replace( /^cf__/, '' );
+		var input = form.querySelector(
+			'[name="' + key + '"], ' +
+			'[name="cf[' + stripped + ']"], ' +
+			'[name="cf[' + stripped + '][]"]'
+		);
+		if ( ! input ) { return; }
+		input.classList.add( 'is-invalid' );
+		// Also highlight the enclosing field wrapper so the whole row lights
+		// up (label + input), not just a red border on a small control like a
+		// checkbox or radio. Prefer the outer `.pay4all-win-field` (the
+		// merchant-visible « card » of the field) over the inner
+		// `.pay4all-win-checkbox` label that wraps each individual option in
+		// a multi-choice group.
+		var wrap = input.closest( '.pay4all-win-field' ) || input.closest( '.pay4all-win-checkbox' );
+		if ( wrap ) { wrap.classList.add( 'is-invalid' ); }
 	}
 
 	function clearErrors( form ) {
@@ -21,6 +41,13 @@
 		Array.prototype.forEach.call( marked, function ( el ) {
 			el.classList.remove( 'is-invalid' );
 		} );
+	}
+
+	function focusFirstError( form ) {
+		var first = form.querySelector( '.pay4all-win-field.is-invalid, .pay4all-win-checkbox.is-invalid' );
+		if ( first && typeof first.scrollIntoView === 'function' ) {
+			first.scrollIntoView( { behavior: 'smooth', block: 'center' } );
+		}
 	}
 
 	document.addEventListener( 'submit', function ( ev ) {
@@ -84,6 +111,7 @@
 				Object.keys( json.data.errors ).forEach( function ( key ) {
 					markError( form, key, json.data.errors[ key ] );
 				} );
+				focusFirstError( form );
 			}
 		} )
 		.catch( function () {

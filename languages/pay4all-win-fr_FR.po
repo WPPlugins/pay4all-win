@@ -72,8 +72,21 @@ msgid "Checkbox"
 msgstr "Case à cocher"
 
 #: src/Admin/Contests/FieldBuilder.php:44
+msgid "Checkboxes (multiple choice)"
+msgstr "Cases à cocher (choix multiples)"
+
+#: src/Admin/Contests/FieldBuilder.php:45
 msgid "Date"
 msgstr "Date"
+
+#: src/Admin/Contests/FieldBuilder.php:46
+msgid "HTML content (no input)"
+msgstr "Contenu HTML (sans saisie)"
+
+#. translators: %s = language code (fr/de/it/en).
+#: templates/admin/contest-edit-fields.php
+msgid "HTML (%s)"
+msgstr "HTML (%s)"
 
 #: src/Admin/Contests/ListTable.php:27
 #: templates/admin/contest-edit-general.php:22
