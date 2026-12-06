@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 /** @var string $support_email */
 
 $p4all_win_help_lang = strtolower( substr( determine_locale(), 0, 2 ) );
-if ( ! in_array( $p4all_win_help_lang, [ 'fr', 'de', 'it', 'en' ], true ) ) {
+if ( ! in_array( $p4all_win_help_lang, [ 'fr', 'de', 'it', 'en', 'es' ], true ) ) {
 	$p4all_win_help_lang = 'fr';
 }
 $p4all_win_docs_url = add_query_arg( 'lang', $p4all_win_help_lang, 'https://pay4all.net/p/pay4all-win' );

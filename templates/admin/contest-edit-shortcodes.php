@@ -14,6 +14,7 @@ $p4all_win_lang_labels = [
 	'de' => __( 'German',  'pay4all-win' ),
 	'it' => __( 'Italian', 'pay4all-win' ),
 	'en' => __( 'English', 'pay4all-win' ),
+	'es' => __( 'Spanish', 'pay4all-win' ),
 ];
 
 // Default preview : primary language. QR is generated server-side by our

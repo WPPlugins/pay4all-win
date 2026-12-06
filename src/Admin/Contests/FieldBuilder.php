@@ -133,45 +133,47 @@ final class FieldBuilder {
 	 * emptied a translation by mistake.
 	 *
 	 * @param string $key   core-field key
-	 * @param string $lang  two-letter code (fr/de/it/en)
+	 * @param string $lang  two-letter code (fr/de/it/en/es)
 	 */
 	public static function default_label( string $key, string $lang ) : string {
 		$map = [
 			'firstname' => [
-				'fr' => 'Prénom',      'de' => 'Vorname', 'it' => 'Nome',    'en' => 'First name',
+				'fr' => 'Prénom',      'de' => 'Vorname', 'it' => 'Nome',    'en' => 'First name', 'es' => 'Nombre',
 			],
 			'lastname' => [
-				'fr' => 'Nom',         'de' => 'Nachname','it' => 'Cognome', 'en' => 'Last name',
+				'fr' => 'Nom',         'de' => 'Nachname','it' => 'Cognome', 'en' => 'Last name', 'es' => 'Apellidos',
 			],
 			'email' => [
-				'fr' => 'E-mail',      'de' => 'E-Mail',  'it' => 'E-mail',  'en' => 'E-mail',
+				'fr' => 'E-mail',      'de' => 'E-Mail',  'it' => 'E-mail',  'en' => 'E-mail', 'es' => 'Correo electrónico',
 			],
 			'phone' => [
-				'fr' => 'Téléphone',   'de' => 'Telefon', 'it' => 'Telefono','en' => 'Phone',
+				'fr' => 'Téléphone',   'de' => 'Telefon', 'it' => 'Telefono','en' => 'Phone', 'es' => 'Teléfono',
 			],
 			'address' => [
-				'fr' => 'Adresse',     'de' => 'Adresse', 'it' => 'Indirizzo','en' => 'Address',
+				'fr' => 'Adresse',     'de' => 'Adresse', 'it' => 'Indirizzo','en' => 'Address', 'es' => 'Dirección',
 			],
 			'pay4allshop_npa' => [
-				'fr' => 'NPA',         'de' => 'PLZ',     'it' => 'CAP',     'en' => 'ZIP code',
+				'fr' => 'NPA',         'de' => 'PLZ',     'it' => 'CAP',     'en' => 'ZIP code', 'es' => 'Código postal',
 			],
 			'city' => [
-				'fr' => 'Localité',    'de' => 'Ort',     'it' => 'Località','en' => 'City',
+				'fr' => 'Localité',    'de' => 'Ort',     'it' => 'Località','en' => 'City', 'es' => 'Localidad',
 			],
 			'country' => [
-				'fr' => 'Pays',        'de' => 'Land',    'it' => 'Paese',   'en' => 'Country',
+				'fr' => 'Pays',        'de' => 'Land',    'it' => 'Paese',   'en' => 'Country', 'es' => 'País',
 			],
 			'question' => [
 				'fr' => 'Question du concours',
 				'de' => 'Gewinnspielfrage',
 				'it' => 'Domanda del concorso',
 				'en' => 'Contest question',
+				'es' => 'Pregunta del concurso',
 			],
 			'terms' => [
 				'fr' => "En participant au concours, vous acceptez nos Conditions générales de vente et notre Politique de confidentialité. Votre adresse e-mail pourra également être utilisée pour vous proposer occasionnellement des offres concernant nos produits ou services similaires. Vous pouvez vous y opposer à tout moment.",
 				'de' => "Mit Ihrer Teilnahme am Gewinnspiel akzeptieren Sie unsere Allgemeinen Geschäftsbedingungen und unsere Datenschutzerklärung. Ihre E-Mail-Adresse kann auch verwendet werden, um Ihnen gelegentlich Angebote zu ähnlichen Produkten oder Dienstleistungen zu unterbreiten. Sie können dem jederzeit widersprechen.",
 				'it' => "Partecipando al concorso, accetti le nostre Condizioni generali di vendita e la nostra Informativa sulla privacy. Il tuo indirizzo e-mail potrà essere utilizzato anche per proporti occasionalmente offerte relative a prodotti o servizi simili. Puoi opporti in qualsiasi momento.",
 				'en' => "By entering the contest, you accept our Terms and Conditions and our Privacy Policy. Your e-mail address may also be used to send you occasional offers for similar products or services. You may object at any time.",
+				'es' => "Al participar en el concurso, acepta nuestras Condiciones generales de venta y nuestra Política de privacidad. Su dirección de correo electrónico también podrá utilizarse para enviarle ocasionalmente ofertas sobre productos o servicios similares. Puede oponerse a ello en cualquier momento.",
 			],
 		];
 		if ( isset( $map[ $key ][ $lang ] ) ) { return $map[ $key ][ $lang ]; }
@@ -232,6 +234,7 @@ final class FieldBuilder {
 					'de' => self::default_label( $key, 'de' ),
 					'it' => self::default_label( $key, 'it' ),
 					'en' => self::default_label( $key, 'en' ),
+					'es' => self::default_label( $key, 'es' ),
 				],
 				'options'  => [],
 			];
@@ -264,6 +267,7 @@ final class FieldBuilder {
 				'de' => self::default_label( $key, 'de' ),
 				'it' => self::default_label( $key, 'it' ),
 				'en' => self::default_label( $key, 'en' ),
+				'es' => self::default_label( $key, 'es' ),
 			],
 			'options'  => [],
 		];
@@ -353,6 +357,7 @@ final class FieldBuilder {
 						'de' => self::default_label( $key, 'de' ),
 						'it' => self::default_label( $key, 'it' ),
 						'en' => self::default_label( $key, 'en' ),
+						'es' => self::default_label( $key, 'es' ),
 					],
 					'options'  => [],
 				];

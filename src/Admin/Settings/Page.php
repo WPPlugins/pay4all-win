@@ -67,7 +67,7 @@ final class Page {
 		}
 		$settings                = Schema::all();
 		$show_languages_tab      = Schema::show_languages_tab();
-		$supported_languages_all = [ 'fr', 'de', 'it', 'en' ];
+		$supported_languages_all = [ 'fr', 'de', 'it', 'en', 'es' ];
 		// Merchant-facing metadata about each transactional template
 		// (which kinds exist, per-kind placeholders, description) plus
 		// the list of languages the E-mails tab must offer a form for.
@@ -136,7 +136,7 @@ final class Page {
 				$raw_langs = array_map( 'strval', (array) wp_unslash( $_POST['supported_languages'] ) );
 				foreach ( $raw_langs as $code ) {
 					$code = sanitize_key( $code );
-					if ( in_array( $code, [ 'fr', 'de', 'it', 'en' ], true ) ) {
+					if ( in_array( $code, [ 'fr', 'de', 'it', 'en', 'es' ], true ) ) {
 						$supported[] = $code;
 					}
 				}

@@ -324,6 +324,10 @@ msgstr "Bestätigung - {title}"
 msgid "Conferma - {title}"
 msgstr "Conferma - {title}"
 
+#: src/Services/Mailer.php:249
+msgid "Confirmación - {title}"
+msgstr "Confirmación - {title}"
+
 #: src/Services/Mailer.php:130
 #: src/Services/Mailer.php:131
 #: src/Services/Mailer.php:132
@@ -344,6 +348,10 @@ msgstr "Sie haben gewonnen! - {title}"
 msgid "Hai vinto! - {title}"
 msgstr "Hai vinto! - {title}"
 
+#: src/Services/Mailer.php:263
+msgid "¡Ha ganado! - {title}"
+msgstr "¡Ha ganado! - {title}"
+
 #: src/Services/Mailer.php:142
 #: src/Services/Mailer.php:145
 msgid "Contest results - {title}"
@@ -356,6 +364,10 @@ msgstr "Gewinnspiel-Ergebnisse - {title}"
 #: src/Services/Mailer.php:144
 msgid "Risultati del concorso - {title}"
 msgstr "Risultati del concorso - {title}"
+
+#: src/Services/Mailer.php:270
+msgid "Resultados del concurso - {title}"
+msgstr "Resultados del concurso - {title}"
 
 #: templates/admin/addons.php:13
 msgid "Pay4All Shop"
@@ -452,6 +464,11 @@ msgstr "Pflichtfeld"
 #: templates/admin/contest-edit-translations.php:14
 msgid "English"
 msgstr "Englisch"
+
+#: templates/admin/contest-edit-fields.php:14 templates/admin/contest-edit-shortcodes.php:17
+#: templates/admin/contest-edit-translations.php:15 templates/admin/settings.php:233
+msgid "Spanish"
+msgstr "Spanisch"
 
 #: templates/admin/contest-edit-fields.php:140
 #: templates/admin/contest-edit-fields.php:248

@@ -11,6 +11,7 @@ $p4all_win_lang_labels = [
 	'de' => __( 'German',  'pay4all-win' ),
 	'it' => __( 'Italian', 'pay4all-win' ),
 	'en' => __( 'English', 'pay4all-win' ),
+	'es' => __( 'Spanish', 'pay4all-win' ),
 ];
 
 $p4all_win_widths = [ 25, 50, 75, 100 ];
@@ -219,6 +220,7 @@ $p4all_win_widths = [ 25, 50, 75, 100 ];
 							'de' => \Pay4All\Win\Admin\Contests\FieldBuilder::default_label( $p4all_win_pkey, 'de' ),
 							'it' => \Pay4All\Win\Admin\Contests\FieldBuilder::default_label( $p4all_win_pkey, 'it' ),
 							'en' => \Pay4All\Win\Admin\Contests\FieldBuilder::default_label( $p4all_win_pkey, 'en' ),
+							'es' => \Pay4All\Win\Admin\Contests\FieldBuilder::default_label( $p4all_win_pkey, 'es' ),
 						];
 					?>
 						<option value="preset:<?php echo esc_attr( $p4all_win_pkey ); ?>"

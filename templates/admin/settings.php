@@ -230,6 +230,7 @@ if ( $p4all_win_active_tab === 'languages' && ! $show_languages_tab ) {
 					'de' => __( 'German',  'pay4all-win' ),
 					'it' => __( 'Italian', 'pay4all-win' ),
 					'en' => __( 'English', 'pay4all-win' ),
+					'es' => __( 'Spanish', 'pay4all-win' ),
 				];
 				$p4all_win_test_flash_key = 'pay4all_win_test_email_result_' . get_current_user_id();
 				$p4all_win_test_flash     = get_transient( $p4all_win_test_flash_key );

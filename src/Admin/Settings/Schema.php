@@ -30,7 +30,7 @@ final class Schema {
 			// Standalone Languages tab (only used when Pay4All Shop is
 			// absent). The primary language is used as the fallback for any
 			// missing translation in the contest editor.
-			'supported_languages'   => [ 'fr', 'de', 'it', 'en' ],
+			'supported_languages'   => [ 'fr', 'de', 'it', 'en', 'es' ],
 			'primary_language'      => 'fr',
 
 			// Default look-and-feel for new contests (each contest can then
@@ -108,8 +108,8 @@ final class Schema {
 				return array_values( array_map( 'strval', $shop ) );
 			}
 		}
-		$own = self::get( 'supported_languages', [ 'fr', 'de', 'it', 'en' ] );
-		if ( ! is_array( $own ) || empty( $own ) ) { $own = [ 'fr', 'de', 'it', 'en' ]; }
+		$own = self::get( 'supported_languages', [ 'fr', 'de', 'it', 'en', 'es' ] );
+		if ( ! is_array( $own ) || empty( $own ) ) { $own = [ 'fr', 'de', 'it', 'en', 'es' ]; }
 		return array_values( array_map( 'strval', $own ) );
 	}
 

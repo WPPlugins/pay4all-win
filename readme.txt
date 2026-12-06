@@ -4,7 +4,7 @@ Tags: contest, giveaway, sweepstake, form, multilingual
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Run online contests: build forms with drag-and-drop, share them via QR code or s
 
 Pay4All WIN lets you run online contests entirely from your WordPress site:
 
-* Multilingual title and description per contest (French, German, Italian, English).
+* Multilingual title and description per contest (French, German, Italian, English, Spanish).
 * Start date and end date per contest with automatic status (scheduled, active, ended).
 * Drag-and-drop field builder with mandatory core fields (first name, last name, e-mail, address, ZIP, city, country) plus an editable question and a terms checkbox.
 * Shortcodes for inline embedding and a standalone QR-code endpoint for print material.
@@ -65,6 +65,11 @@ The complete, non-minified source of this plugin is bundled inside the ZIP itsel
 The QR code encoder at `src/Lib/QrEncoder.php` is an original, from-scratch implementation of ISO/IEC 18004 (byte mode, EC level L, versions 1-9) written under this plugin's own GPL v2 license. No third-party QR library is bundled.
 
 == Changelog ==
+
+= 1.3.0 =
+* Interface traduite en espagnol.
+* Concours multilingues : l'espagnol s'ajoute au français, à l'allemand, à l'italien et à l'anglais.
+* Liens vers pay4all.net en espagnol pour les administrateurs hispanophones.
 
 = 1.2.1 =
 * Nouveau type de champ « Cases à cocher (choix multiples) » dans l'éditeur de concours : l'admin saisit les options une par ligne, le visiteur peut en cocher plusieurs.

@@ -246,24 +246,28 @@ final class Mailer {
 				'de' => __( 'Bestätigung - {title}', 'pay4all-win' ),
 				'it' => __( 'Conferma - {title}', 'pay4all-win' ),
 				'en' => __( 'Confirmation - {title}', 'pay4all-win' ),
+				'es' => __( 'Confirmación - {title}', 'pay4all-win' ),
 			],
 			self::KIND_ADMIN_NEW_ENTRY => [
 				'fr' => __( 'New contest entry - {title}', 'pay4all-win' ),
 				'de' => __( 'New contest entry - {title}', 'pay4all-win' ),
 				'it' => __( 'New contest entry - {title}', 'pay4all-win' ),
 				'en' => __( 'New contest entry - {title}', 'pay4all-win' ),
+				'es' => __( 'New contest entry - {title}', 'pay4all-win' ),
 			],
 			self::KIND_WINNER_NOTIFY => [
 				'fr' => __( 'You won! - {title}', 'pay4all-win' ),
 				'de' => __( 'Sie haben gewonnen! - {title}', 'pay4all-win' ),
 				'it' => __( 'Hai vinto! - {title}', 'pay4all-win' ),
 				'en' => __( 'You won! - {title}', 'pay4all-win' ),
+				'es' => __( '¡Ha ganado! - {title}', 'pay4all-win' ),
 			],
 			self::KIND_RESULTS_BROADCAST => [
 				'fr' => __( 'Contest results - {title}', 'pay4all-win' ),
 				'de' => __( 'Gewinnspiel-Ergebnisse - {title}', 'pay4all-win' ),
 				'it' => __( 'Risultati del concorso - {title}', 'pay4all-win' ),
 				'en' => __( 'Contest results - {title}', 'pay4all-win' ),
+				'es' => __( 'Resultados del concurso - {title}', 'pay4all-win' ),
 			],
 		];
 	}
@@ -278,24 +282,28 @@ final class Mailer {
 				'de' => '<p>Guten Tag {firstname},</p><p>Ihre Teilnahme am Gewinnspiel <strong>{title}</strong> wurde erfolgreich erfasst. Viel Glück!</p><p>Freundliche Grüsse,<br>{site_name}</p>',
 				'it' => '<p>Buongiorno {firstname},</p><p>La sua partecipazione al concorso <strong>{title}</strong> è stata registrata. In bocca al lupo!</p><p>Cordiali saluti,<br>{site_name}</p>',
 				'en' => '<p>Hello {firstname},</p><p>Your entry to the contest <strong>{title}</strong> has been recorded. Good luck!</p><p>Best regards,<br>{site_name}</p>',
+				'es' => '<p>Hola, {firstname}:</p><p>Su participación en el concurso <strong>{title}</strong> se ha registrado correctamente. ¡Buena suerte!</p><p>Atentamente,<br>{site_name}</p>',
 			],
 			self::KIND_ADMIN_NEW_ENTRY => [
 				'fr' => '<p>Nouvelle participation au concours <strong>{title}</strong>.</p><ul><li>Nom : {firstname} {lastname}</li><li>E-mail : {email}</li><li>Localité : {city} ({country})</li><li>Question : {question}</li></ul><p><a href="{admin_url}">Ouvrir dans l\'administration</a></p>',
 				'de' => '<p>Neue Teilnahme am Gewinnspiel <strong>{title}</strong>.</p><ul><li>Name: {firstname} {lastname}</li><li>E-Mail: {email}</li><li>Ort: {city} ({country})</li><li>Frage: {question}</li></ul><p><a href="{admin_url}">Im Admin öffnen</a></p>',
 				'it' => '<p>Nuova partecipazione al concorso <strong>{title}</strong>.</p><ul><li>Nome: {firstname} {lastname}</li><li>E-mail: {email}</li><li>Località: {city} ({country})</li><li>Domanda: {question}</li></ul><p><a href="{admin_url}">Apri in amministrazione</a></p>',
 				'en' => '<p>New entry to the contest <strong>{title}</strong>.</p><ul><li>Name: {firstname} {lastname}</li><li>E-mail: {email}</li><li>City: {city} ({country})</li><li>Question: {question}</li></ul><p><a href="{admin_url}">Open in the admin</a></p>',
+				'es' => '<p>Nueva participación en el concurso <strong>{title}</strong>.</p><ul><li>Nombre: {firstname} {lastname}</li><li>Correo electrónico: {email}</li><li>Localidad: {city} ({country})</li><li>Pregunta: {question}</li></ul><p><a href="{admin_url}">Abrir en la administración</a></p>',
 			],
 			self::KIND_WINNER_NOTIFY => [
 				'fr' => '<p>Félicitations {firstname},</p><p>Vous faites partie des gagnants du concours <strong>{title}</strong> !</p><p>Nous vous contacterons rapidement pour la remise du prix.</p><p>Cordialement,<br>{site_name}</p>',
 				'de' => '<p>Herzlichen Glückwunsch {firstname},</p><p>Sie gehören zu den Gewinnern des Gewinnspiels <strong>{title}</strong>!</p><p>Wir werden Sie in Kürze zur Preisübergabe kontaktieren.</p><p>Freundliche Grüsse,<br>{site_name}</p>',
 				'it' => '<p>Congratulazioni {firstname},</p><p>Lei è tra i vincitori del concorso <strong>{title}</strong>!</p><p>La contatteremo a breve per la consegna del premio.</p><p>Cordiali saluti,<br>{site_name}</p>',
 				'en' => '<p>Congratulations {firstname},</p><p>You are one of the winners of the contest <strong>{title}</strong>!</p><p>We will get in touch shortly to arrange your prize.</p><p>Best regards,<br>{site_name}</p>',
+				'es' => '<p>Enhorabuena, {firstname}:</p><p>¡Usted es uno de los ganadores del concurso <strong>{title}</strong>!</p><p>Nos pondremos en contacto con usted en breve para la entrega del premio.</p><p>Atentamente,<br>{site_name}</p>',
 			],
 			self::KIND_RESULTS_BROADCAST => [
 				'fr' => '<p>Bonjour {firstname},</p><p>Le concours <strong>{title}</strong> est terminé. Voici les gagnants :</p>{winners_list_html}<p>Merci pour votre participation.</p><p>Cordialement,<br>{site_name}</p>',
 				'de' => '<p>Guten Tag {firstname},</p><p>Das Gewinnspiel <strong>{title}</strong> ist beendet. Hier sind die Gewinner:</p>{winners_list_html}<p>Vielen Dank für Ihre Teilnahme.</p><p>Freundliche Grüsse,<br>{site_name}</p>',
 				'it' => '<p>Buongiorno {firstname},</p><p>Il concorso <strong>{title}</strong> è terminato. Ecco i vincitori:</p>{winners_list_html}<p>Grazie per la sua partecipazione.</p><p>Cordiali saluti,<br>{site_name}</p>',
 				'en' => '<p>Hello {firstname},</p><p>The contest <strong>{title}</strong> has ended. Here are the winners:</p>{winners_list_html}<p>Thanks for entering.</p><p>Best regards,<br>{site_name}</p>',
+				'es' => '<p>Hola, {firstname}:</p><p>El concurso <strong>{title}</strong> ha finalizado. Estos son los ganadores:</p>{winners_list_html}<p>Gracias por su participación.</p><p>Atentamente,<br>{site_name}</p>',
 			],
 		];
 	}

@@ -324,6 +324,10 @@ msgstr ""
 msgid "Conferma - {title}"
 msgstr ""
 
+#: src/Services/Mailer.php:249
+msgid "Confirmación - {title}"
+msgstr ""
+
 #: src/Services/Mailer.php:130
 #: src/Services/Mailer.php:131
 #: src/Services/Mailer.php:132
@@ -344,6 +348,10 @@ msgstr ""
 msgid "Hai vinto! - {title}"
 msgstr ""
 
+#: src/Services/Mailer.php:263
+msgid "¡Ha ganado! - {title}"
+msgstr ""
+
 #: src/Services/Mailer.php:142
 #: src/Services/Mailer.php:145
 msgid "Contest results - {title}"
@@ -355,6 +363,10 @@ msgstr ""
 
 #: src/Services/Mailer.php:144
 msgid "Risultati del concorso - {title}"
+msgstr ""
+
+#: src/Services/Mailer.php:270
+msgid "Resultados del concurso - {title}"
 msgstr ""
 
 #: templates/admin/addons.php:13
@@ -451,6 +463,11 @@ msgstr ""
 #: templates/admin/contest-edit-shortcodes.php:16
 #: templates/admin/contest-edit-translations.php:14
 msgid "English"
+msgstr ""
+
+#: templates/admin/contest-edit-fields.php:14 templates/admin/contest-edit-shortcodes.php:17
+#: templates/admin/contest-edit-translations.php:15 templates/admin/settings.php:233
+msgid "Spanish"
 msgstr ""
 
 #: templates/admin/contest-edit-fields.php:140
